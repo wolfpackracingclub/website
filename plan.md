@@ -60,7 +60,7 @@ Each type will have a required alt text and SEO description are enforced with sc
 
 ### Astro + Sanity
 
-`@sanity/astro` (`dataset: "production"`, `useCdn: false`). GROQ via `sanity:client`; `[...slug].astro` builds every `page` slug with `getStaticPaths()`. Portable Text via `astro-portabletext`, images via `@sanity/image-url` (`auto=format`, set widths).
+`@sanity/client` (`dataset: "production"`, `useCdn: false`; not `@sanity/astro`, which pulls in React and the Studio). Typed GROQ via `defineQuery` + Sanity TypeGen; `[...slug].astro` builds every `page` slug with `getStaticPaths()`. Portable Text via `astro-portabletext`, images via `@sanity/image-url` (`auto=format`, set widths).
 
 ### Publish → live (set up before launch)
 

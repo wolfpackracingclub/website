@@ -81,10 +81,14 @@ build: { format: "directory" },
 ## 2. Sanity project + Studio
 
 1. Make a Sanity account on the club's shared address (plan.md §4).
-2. From the repo root: `npm create sanity@latest`. Choose: new project, dataset `production` (public), TypeScript, "Clean project with no predefined schema", output folder `studio/`.
+2. From the repo root (it asks for an organization; create one for the club):
+   ```sh
+   npx sanity@latest init --project-name "Wolfpack Racing Club" --dataset-default --template clean --typescript --output-path studio
+   ```
+   This also installs Sanity's MCP server and agent skills. Make sure the MCP ends up in `.mcp.json` for Claude Code.
 3. `cd studio && npm run dev`. Studio runs at http://localhost:3333.
 4. Note the **project ID** (sanity.io/manage). It's not a secret.
-5. In sanity.io/manage → API → **CORS origins**, add `http://localhost:4321` (Astro dev).
+5. No CORS setup needed: Astro fetches at build time from Node, not from a browser. (Only needed later if pages ever fetch from Sanity in the browser.)
 
 **Done when:** you can log in to the local Studio.
 
@@ -132,45 +136,33 @@ Register them in `schemaTypes/index.ts`. In Studio, create a page with slug `abo
 
 ## 4. Connect Astro to Sanity
 
-From `app/`:
+The client is already set up in `app/src/lib/sanity/client.ts` with plain `@sanity/client`. There's no Astro integration and nothing Sanity-related in `astro.config.mjs`. (Not `@sanity/astro`: it pulls in React and the whole Studio, which only an embedded Studio needs.)
 
-```sh
-npx astro add @sanity/astro
-npm i astro-portabletext @sanity/image-url
-```
+Add each library with the first code that uses it, from `app/`:
 
-In `astro.config.mjs`:
-
-```js
-import sanity from "@sanity/astro";
-
-integrations: [
-  sanity({
-    projectId: "abc123",      // from step 2
-    dataset: "production",
-    useCdn: false,            // static build: always fetch the freshest published content
-    apiVersion: "2026-12-01", // pins API behaviour; any recent date
-  }),
-],
-```
+| Package              | Add when                                             |
+| -------------------- | ---------------------------------------------------- |
+| `groq`               | The first query (`defineQuery`)                      |
+| `astro-portabletext` | The first rich text field is rendered                |
+| `@sanity/image-url`  | The first image is rendered (with `lib/sanity/image.ts`) |
 
 Then:
 
-1. `src/lib/sanity/queries.ts`: GROQ queries live here, nowhere else.
+1. `src/lib/sanity/queries.ts`: GROQ queries live here, nowhere else, each wrapped in `defineQuery` with a unique `*_QUERY` name.
 2. `src/pages/[...slug].astro`:
-   - `getStaticPaths()` fetches every page slug and returns `{ params: { slug: … } }` for each (`undefined` for `home`, which makes it `/`).
+   - `getStaticPaths()` fetches every page slug and returns `{ params: { slug: … } }` for each (`undefined` for `home`, which makes it `/`). Queries it uses must be imported, not declared in the page's frontmatter (Astro runs `getStaticPaths` separately).
    - The page renders `<Layout>` + its sections. Each section's `_type` picks the component, e.g. `richText` → `<RichText />`.
 3. Calling Sanity looks like:
    ```ts
-   import { sanityClient } from "sanity:client";
+   import { sanityClient } from "../lib/sanity/client";
    import { PAGE_QUERY } from "../lib/sanity/queries";
 
    const page = await sanityClient.fetch(PAGE_QUERY, { slug });
    ```
    This runs **at build time only**. Visitors get plain HTML; they never talk to Sanity (except to load images from its CDN).
-4. **Types:** run Sanity TypeGen (`npx sanity typegen generate` in `studio/`, output to `app/src/lib/sanity/types.ts`), so query results are typed and `npm run check` catches field typos.
+4. **Types:** after changing a schema or a query, run `npm run typegen` in `studio/`. It writes `app/src/lib/sanity/types.ts`, and `sanityClient.fetch` is then typed, so `npm run check` catches field typos.
 
-**Done when:** `/about-boston-dragon-boat/` shows the text from Studio. Edit it in Studio, publish, restart `npm run dev`: the change shows.
+**Done when:** `/about-boston-dragon-boat/` shows the text from Studio. Edit it in Studio, publish, refresh the page in `npm run dev`: the change shows.
 
 ---
 
