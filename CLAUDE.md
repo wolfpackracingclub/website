@@ -7,7 +7,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 - Node from `.nvmrc`: run `nvm use` first. Each of `app/` and `studio/` has its own `package.json`; run npm commands inside the folder.
 - npm only (not pnpm/yarn). Tooling goes in `devDependencies`; anything the build needs to produce the site goes in `dependencies`.
 - Before calling work done, in both `app/` and `studio/` (whichever changed): `npm run lint`, `npm run check`, `npm run build`.
-- CI (`.github/workflows/ci.yml`) runs `lint`, `format:check`, `check` and `build` in both folders, and fails if `app/src/lib/sanity/types.ts` differs from a fresh `npm run typegen`. PRs can't merge until it passes.
+- CI (`.github/workflows/ci.yml`) runs `lint`, `format:check`, `check` and `build` in both folders, plus `validate` (schema) in `studio/`, and fails if `app/src/lib/sanity/types.ts` differs from a fresh `npm run typegen`. PRs can't merge until it passes.
 
 ## Where files go (`app/src/`)
 

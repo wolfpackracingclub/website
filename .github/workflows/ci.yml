@@ -15,6 +15,7 @@ permissions:
 jobs:
   app:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: app
@@ -33,6 +34,7 @@ jobs:
 
   studio:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: studio
@@ -47,6 +49,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run check
+      - run: npm run validate
       - run: npm run build
       - name: Check Sanity types are up to date
         run: |
