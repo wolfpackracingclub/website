@@ -4,8 +4,8 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "eslint.workingDirectories": ["app"],
-  "eslint.validate": ["javascript", "typescript", "astro"],
+  "eslint.workingDirectories": ["app", "studio"],
+  "eslint.validate": ["javascript", "typescript", "astro", "typescriptreact"],
   "prettier.documentSelectors": ["**/*.astro"],
   "[astro]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
