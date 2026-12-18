@@ -14,5 +14,6 @@ export default defineCliConfig({
     path: "../app/src/**/*.{ts,astro}",
     schema: "schema.json",
     generates: "../app/src/lib/sanity/types.ts",
+    formatGeneratedCode: false,
   },
 });
