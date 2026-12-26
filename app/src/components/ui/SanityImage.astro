@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { SanityImageSource } from "@sanity/image-url";
+import { urlFor } from "../../lib/sanity/image";
+
+interface Props {
+  image: SanityImageSource & { alt: string; aspectRatio?: number | null };
+  /** Display width in CSS pixels. Height follows the image's aspect ratio. */
+  width: number;
+  class?: string;
+  /** "eager" for images at the top of the page (logo, hero); otherwise lazy. */
+  loading?: "eager" | "lazy";
+}
+const { image, width, class: className, loading = "lazy" } = Astro.props;
+
+const height = Math.round(width / (image.aspectRatio ?? 1));
+// The build downloads this URL (at 2x for sharp screens) and serves a WebP from
+// our own host, so visitors never load cdn.sanity.io.
+const src = urlFor(image)
+  .width(width * 2)
+  .height(height * 2)
+  .url();
+---
+
+<Image
+  src={src}
+  alt={image.alt}
+  width={width}
+  height={height}
+  densities={[1, 2]}
+  loading={loading}
+  class={className}
+/>

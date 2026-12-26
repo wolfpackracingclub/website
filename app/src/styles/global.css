@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brand: #1f1f1f; /* near-black */
+  --color-ink: #f9f9f9;
+  --color-accent: #f22b95; /* pink; use black text on it (white fails WCAG AA) */
+}

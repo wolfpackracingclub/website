@@ -15,6 +15,12 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type Seo = {
+  _type: "seo";
+  title?: string;
+  description: string;
+};
+
 export type PageReference = {
   _ref: string;
   _type: "reference";
@@ -92,6 +98,7 @@ export type Page = {
   _rev: string;
   title: string;
   slug: Slug;
+  seo: Seo;
 };
 
 export type Slug = {
@@ -227,5 +234,54 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = PageReference | Button | Link | SanityImageAssetReference | SiteSettings | SanityImageCrop | SanityImageHotspot | Page | Slug | SanityReleaseMetadata | SystemRelease | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = Seo | PageReference | Button | Link | SanityImageAssetReference | SiteSettings | SanityImageCrop | SanityImageHotspot | Page | Slug | SanityReleaseMetadata | SystemRelease | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+
+// Source: ../app/src/lib/sanity/queries.ts
+// Variable: SITE_SETTINGS_QUERY
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    logo{      alt,      asset,      crop,      hotspot,      "aspectRatio": asset->metadata.dimensions.aspectRatio    },    header{      navLinks[]{ _key, label, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },      cta{ label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") }    }  }
+export type SITE_SETTINGS_QUERY_RESULT = {
+  logo: {
+    alt: string;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    aspectRatio: number | null;
+  };
+  header: {
+    navLinks: Array<{
+      _key: string;
+      label: string;
+      href: string | "/" | null;
+    }> | null;
+    cta: {
+      label: string;
+      variant: "primary" | "secondary";
+      href: string | "/" | null;
+    } | null;
+  } | null;
+} | null;
+
+// Source: ../app/src/lib/sanity/queries.ts
+// Variable: PAGES_QUERY
+// Query: *[_type == "page" && defined(slug.current)]{    title,    "slug": slug.current,    seo{ title, description }  }
+export type PAGES_QUERY_RESULT = Array<{
+  title: string;
+  slug: string;
+  seo: {
+    title: string | null;
+    description: string;
+  };
+}>;
+
+// Query TypeMap
+declare global {
+  interface SanityQueries {
+    "\n  *[_type == \"siteSettings\" && _id == \"siteSettings\"][0]{\n    logo{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      \"aspectRatio\": asset->metadata.dimensions.aspectRatio\n    },\n    header{\n      navLinks[]{ _key, label, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n      cta{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n    }\n  }\n": SITE_SETTINGS_QUERY_RESULT;
+    "\n  *[_type == \"page\" && defined(slug.current)]{\n    title,\n    \"slug\": slug.current,\n    seo{ title, description }\n  }\n": PAGES_QUERY_RESULT;
+  }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
+}
 

@@ -18,9 +18,12 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
+    "groq": "^7.1.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

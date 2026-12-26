@@ -1,0 +1,85 @@
+---
+import CloseIcon from "../../assets/icons/close.svg";
+import MenuIcon from "../../assets/icons/menu.svg";
+import Button from "../ui/Button.astro";
+import SanityImage from "../ui/SanityImage.astro";
+import { sanityClient } from "../../lib/sanity/client";
+import { SITE_SETTINGS_QUERY } from "../../lib/sanity/queries";
+
+const settings = await sanityClient.fetch(SITE_SETTINGS_QUERY);
+if (!settings) throw new Error("Site settings are not published in Sanity.");
+
+const { logo, header } = settings;
+---
+
+<header class="bg-brand text-ink px-4 py-4 font-sans text-base font-medium md:px-8">
+  <nav
+    aria-label="Main"
+    class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:gap-x-6"
+  >
+    <a href="/" class="justify-self-start">
+      <SanityImage
+        image={logo}
+        width={Math.round(40 * (logo.aspectRatio ?? 1))}
+        loading="eager"
+        class="h-10 w-auto"
+      />
+    </a>
+
+    <button
+      type="button"
+      id="menu-button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="main-menu"
+      class="group peer cursor-pointer p-2 md:hidden"
+    >
+      <MenuIcon aria-hidden="true" class="group-aria-expanded:hidden" />
+      <CloseIcon aria-hidden="true" class="hidden group-aria-expanded:block" />
+    </button>
+
+    <div
+      id="main-menu"
+      class="col-span-full flex-col gap-3 py-3 max-md:hidden max-md:peer-aria-expanded:flex md:contents"
+    >
+      <ul class="flex flex-col md:col-start-2 md:flex-row md:gap-x-6">
+        {header?.navLinks?.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={Astro.url.pathname === link.href ? "page" : undefined}
+              class="block py-3 underline-offset-4 hover:underline aria-[current=page]:underline md:py-0"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {header?.cta && (
+        <Button
+          href={header.cta.href}
+          variant={header.cta.variant}
+          class="text-center md:col-start-3 md:justify-self-end"
+        >
+          {header.cta.label}
+        </Button>
+      )}
+    </div>
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#menu-button");
+
+  button?.addEventListener("click", () => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || button?.getAttribute("aria-expanded") !== "true") return;
+    button.setAttribute("aria-expanded", "false");
+    button.focus();
+  });
+</script>
