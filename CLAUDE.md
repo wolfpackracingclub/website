@@ -43,7 +43,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 - Never add our own id/key fields; Sanity provides `_id` (documents) and `_key` (array items). Use `_key` as the key when looping over arrays.
 - Links use the `link` object: `label`, and either an internal reference to a `page` (preferred: it survives slug changes) or an external URL. Buttons use the `button` object: the same fields plus a `variant` chosen from a fixed list. `Button.astro` takes its variant type from TypeGen, so the schema list and the component must match.
 - Nav links, social links and footer text live in `siteSettings`. Fixed interface text (e.g. "Skip to content", "Open menu") is hardcoded in components; no i18n setup until translations are actually needed.
-- `siteSettings` also holds the dated banner (text, start date, end date) and a `season` field (e.g. "2027") that editors set.
+- `siteSettings` also holds the dated banner (text, start date, end date) and a `season` field (e.g. "2026-27"; seasons cross calendar years) that editors set. Photo season tags use the same format.
 - Rates are a list of tier items (name, ages, price, optional note such as "summer only") so editors can add tiers without a developer. Avoid grid tables for them.
 - Every image field is `type: "photo"`. Every page requires `seo.description`.
 - The home page is the `page` with slug `home`, served at `/`.
