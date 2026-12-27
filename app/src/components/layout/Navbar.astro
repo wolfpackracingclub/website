@@ -1,5 +1,5 @@
 ---
-import CloseIcon from "../../assets/icons/close.svg";
+import XIcon from "../../assets/icons/x.svg";
 import MenuIcon from "../../assets/icons/menu.svg";
 import Button from "../ui/Button.astro";
 import SanityImage from "../ui/SanityImage.astro";
@@ -26,7 +26,7 @@ const { logo, header } = await getSiteSettings();
       class="group peer cursor-pointer p-2 md:hidden"
     >
       <MenuIcon aria-hidden="true" class="group-aria-expanded:hidden" />
-      <CloseIcon aria-hidden="true" class="hidden group-aria-expanded:block" />
+      <XIcon aria-hidden="true" class="hidden group-aria-expanded:block" />
     </button>
 
     <!--

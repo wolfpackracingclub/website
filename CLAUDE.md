@@ -69,6 +69,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 - Every component declares `interface Props` (exactly that name) and reads `Astro.props`.
 - Section props use the shape of the Sanity query result (TypeGen types), so data passes straight through.
 - Styling: Tailwind utility classes only. Brand values come from `@theme` tokens in `global.css` (`bg-brand`, not `bg-[#c8102e]`). `@apply` only inside `@layer base`. Repeated class lists become a `ui/` component.
+- Icons come from [Lucide](https://lucide.dev), and social media logos (Instagram, Facebook, YouTube) from [Feather](https://feathericons.com), which uses the same outline style. Copy each SVG file into `assets/icons/` under its library name (`menu.svg`, `x.svg`); no icon npm package. Size and colour them at the call site (`class="size-6 text-accent"`), never by editing the file. No wrapper component; icon-only links and buttons still need an `aria-label`.
 - Same data, different look: if only styling differs (colours, spacing, size), use one component with a `variant` prop (a string union, e.g. `"light" | "dark"`), and look the classes up in a `variant → classes` object. If the markup or behaviour differs (accordion vs grid), make separate components that take the same data type. Split once a variant needs `if` branches around markup.
 - Content shown in more than one place is a Sanity **document** that sections reference (edit once, appears everywhere); content used once is an inline object.
 - No component `<style>` blocks unless Tailwind can't do it.
