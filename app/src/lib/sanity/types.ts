@@ -15,6 +15,21 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type Photo = {
+  _type: "photo";
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+};
+
 export type Seo = {
   _type: "seo";
   title?: string;
@@ -45,27 +60,13 @@ export type Link = {
   url?: string;
 };
 
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
-
 export type SiteSettings = {
   _id: string;
   _type: "siteSettings";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  logo: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-  };
+  logo: Photo;
   header?: {
     navLinks?: Array<{
       _key: string;
@@ -135,6 +136,32 @@ export type SystemRelease = {
     _key: string;
   }>;
   userId?: string;
+};
+
+export type MediaFolderReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "media.folder";
+};
+
+export type MediaFolder = {
+  _id: string;
+  _type: "media.folder";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  parent?: MediaFolderReference;
+};
+
+export type MediaTag = {
+  _id: string;
+  _type: "media.tag";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: Slug;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -234,17 +261,18 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = Seo | PageReference | Button | Link | SanityImageAssetReference | SiteSettings | SanityImageCrop | SanityImageHotspot | Page | Slug | SanityReleaseMetadata | SystemRelease | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = SanityImageAssetReference | Photo | Seo | PageReference | Button | Link | SiteSettings | SanityImageCrop | SanityImageHotspot | Page | Slug | SanityReleaseMetadata | SystemRelease | MediaFolderReference | MediaFolder | MediaTag | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
 // Source: ../app/src/lib/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    logo{      alt,      asset,      crop,      hotspot,      "aspectRatio": asset->metadata.dimensions.aspectRatio    },    header{      navLinks[]{ _key, label, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },      cta{ label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") }    }  }
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    logo{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio },    header{      navLinks[]{ _key, label, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },      cta{ label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") }    }  }
 export type SITE_SETTINGS_QUERY_RESULT = {
   logo: {
-    alt: string;
     asset: SanityImageAssetReference | null;
     crop: SanityImageCrop | null;
     hotspot: SanityImageHotspot | null;
+    alt: string | null;
+    filename: string | null;
     aspectRatio: number | null;
   };
   header: {
@@ -276,7 +304,7 @@ export type PAGES_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    "\n  *[_type == \"siteSettings\" && _id == \"siteSettings\"][0]{\n    logo{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      \"aspectRatio\": asset->metadata.dimensions.aspectRatio\n    },\n    header{\n      navLinks[]{ _key, label, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n      cta{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n    }\n  }\n": SITE_SETTINGS_QUERY_RESULT;
+    "\n  *[_type == \"siteSettings\" && _id == \"siteSettings\"][0]{\n    logo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio\n },\n    header{\n      navLinks[]{ _key, label, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n      cta{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n    }\n  }\n": SITE_SETTINGS_QUERY_RESULT;
     "\n  *[_type == \"page\" && defined(slug.current)]{\n    title,\n    \"slug\": slug.current,\n    seo{ title, description }\n  }\n": PAGES_QUERY_RESULT;
   }
 }

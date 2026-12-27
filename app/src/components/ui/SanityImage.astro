@@ -4,7 +4,12 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { urlFor } from "../../lib/sanity/image";
 
 interface Props {
-  image: SanityImageSource & { alt: string; aspectRatio?: number | null };
+  /** A `photo` field queried with the PHOTO fragment from queries.ts. */
+  image: SanityImageSource & {
+    alt: string | null;
+    filename?: string | null;
+    aspectRatio?: number | null;
+  };
   /**
    * The largest size it is shown at, in CSS pixels. Give width or height, not both;
    * the other side follows the image's aspect ratio.
@@ -16,6 +21,13 @@ interface Props {
   loading?: "eager" | "lazy";
 }
 const { image, class: className, loading = "lazy" } = Astro.props;
+
+// Studio blocks publishing a photo without alt text; this catches anything that slips past.
+if (!image.alt) {
+  throw new Error(
+    `Photo "${image.filename ?? "unknown"}" has no alt text. Add it in Sanity's Media tab.`,
+  );
+}
 
 const ratio = image.aspectRatio ?? 1;
 let width: number;

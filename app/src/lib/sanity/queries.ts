@@ -10,15 +10,20 @@ const HREF = `"href": select(
   "/" + page->slug.current + "/"
 )`;
 
+// Everything SanityImage needs from a `photo` field. Alt text lives on the photo
+// itself (set once in the Media tab), not on each use.
+const PHOTO = `
+  asset,
+  crop,
+  hotspot,
+  "alt": asset->altText,
+  "filename": asset->originalFilename,
+  "aspectRatio": asset->metadata.dimensions.aspectRatio
+`;
+
 export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings" && _id == "siteSettings"][0]{
-    logo{
-      alt,
-      asset,
-      crop,
-      hotspot,
-      "aspectRatio": asset->metadata.dimensions.aspectRatio
-    },
+    logo{ ${PHOTO} },
     header{
       navLinks[]{ _key, label, ${HREF} },
       cta{ label, variant, ${HREF} }

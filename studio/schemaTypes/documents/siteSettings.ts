@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { CogIcon } from "@sanity/icons/Cog";
+import { requireAltText } from "../objects/photo";
 
 export const siteSettings = defineType({
   name: "siteSettings",
@@ -10,18 +11,9 @@ export const siteSettings = defineType({
   fields: [
     defineField({
       name: "logo",
-      type: "image",
+      type: "photo",
       group: "header",
-      fields: [
-        defineField({
-          name: "alt",
-          title: "Alternative text",
-          type: "string",
-          initialValue: "Wolfpack Racing Club",
-          validation: (rule) => rule.required(),
-        }),
-      ],
-      validation: (rule) => rule.required(),
+      validation: (rule) => rule.required().custom(requireAltText),
     }),
     defineField({
       name: "header",

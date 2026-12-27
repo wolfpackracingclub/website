@@ -35,7 +35,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 
 - `documents/`: `page`, `siteSettings` (a singleton).
 - `sections/`: one file per section type; the same name as its component (`hero.ts` ↔ `Hero.astro`, `faqList.ts` ↔ `FaqList.astro`). Planned types include `embed` (generic, for Zeffy and other iframes), `schedule` and `rates`.
-- `objects/`: reusable fields (`seo`, `link`, `imageWithAlt`).
+- `objects/`: reusable fields (`seo`, `link`, `button`, `photo`).
 - A new section is always built as a pair: schema + component in the same change, wired into `page.sections` and the `_type` → component map in `[...slug].astro`, then `npm run typegen` (in `studio/`) re-run. Queries use `defineQuery` from `groq` with unique names (`*_QUERY`); `sanityClient.fetch` is then typed automatically.
 - Schemas use `defineType`/`defineField`/`defineArrayMember`, an icon from `@sanity/icons/<Name>` (subpath import), and omit `title` when it just repeats `name`.
 - Sanity holds content and the order of sections on a page, never styling. Colours, fonts, spacing and layout stay in code (`@theme` tokens and Tailwind classes). If editors need a choice of look, give them a fixed list (a `variant` such as `"light" | "dark"`), never colour pickers or free-form style fields.
@@ -45,13 +45,14 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 - Nav links, social links and footer text live in `siteSettings`. Fixed interface text (e.g. "Skip to content", "Open menu") is hardcoded in components; no i18n setup until translations are actually needed.
 - `siteSettings` also holds the dated banner (text, start date, end date) and a `season` field (e.g. "2027") that editors set.
 - Rates are a list of tier items (name, ages, price, optional note such as "summer only") so editors can add tiers without a developer. Avoid grid tables for them.
-- Every image field requires `alt`. Every page requires `seo.description`.
+- Every image field is `type: "photo"`. Every page requires `seo.description`.
 - The home page is the `page` with slug `home`, served at `/`.
 - The dataset is public: never store member contact info, waiver data or form submissions in Sanity.
 
 ## Images
 
 - Photos are downloaded and optimized at build time with Astro's image tools (WebP, resized, lazy-loaded below the fold) and served from our own host. Never link visitors to `cdn.sanity.io` at view time; that would count against Sanity bandwidth.
+- Photos are uploaded, tagged and given alt text once, in Studio's Media tab (`sanity-plugin-media`). Alt text lives on the photo (`asset->altText`), never on each use. `photo` fields block publishing when the chosen photo has no alt text; a field that sets its own `validation` must add `.custom(requireAltText)`. Queries get photos with the `PHOTO` fragment in `queries.ts`, and `SanityImage` fails the build if alt text is missing.
 - `SanityImage` resolves the Sanity asset URL for the build to fetch (Astro `<Image>`, with `cdn.sanity.io` in `image.domains`); it does not render the CDN URL.
 - Images are not clickable (no lightbox). No comments.
 - Editors should resize photos to about 2000px wide before uploading. Photos kept in Sanity but not used on a page are never downloaded.
