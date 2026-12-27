@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brand: #1f1f1f; /* near-black */
+  --color-ink: #f9f9f9;
+  --color-accent: #f22b95; /* pink; use black text on it (white fails WCAG AA) */
+
+  /* Every transition-* class uses these unless it sets duration-* or ease-* itself. */
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1); /* ease-out */
+}
+
+@layer base {
+  /* People who turn on "reduce motion" in their device settings get no animations
+     anywhere. 0.01ms instead of none so transitionend/animationend still fire. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

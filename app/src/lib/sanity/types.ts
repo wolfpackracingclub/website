@@ -15,6 +15,98 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type Seo = {
+  _type: "seo";
+  title?: string;
+  description: string;
+};
+
+export type PageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "page";
+};
+
+export type Button = {
+  _type: "button";
+  label: string;
+  linkType: "internal" | "external";
+  page?: PageReference;
+  url?: string;
+  variant: "primary" | "secondary";
+};
+
+export type Link = {
+  _type: "link";
+  label: string;
+  linkType: "internal" | "external";
+  page?: PageReference;
+  url?: string;
+};
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type SiteSettings = {
+  _id: string;
+  _type: "siteSettings";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  logo: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+  header?: {
+    navLinks?: Array<{
+      _key: string;
+    } & Link>;
+    cta?: Button;
+  };
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
+export type Page = {
+  _id: string;
+  _type: "page";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  slug: Slug;
+  seo: Seo;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
+};
+
 export type SanityReleaseMetadata = {
   _type: "sanity.releaseMetadata";
   title?: string;
@@ -83,22 +175,6 @@ export type SanityImageMetadata = {
   isOpaque?: boolean;
 };
 
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
 export type SanityFileAsset = {
   _id: string;
   _type: "sanity.fileAsset";
@@ -158,11 +234,54 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
+export type AllSanitySchemaTypes = Seo | PageReference | Button | Link | SanityImageAssetReference | SiteSettings | SanityImageCrop | SanityImageHotspot | Page | Slug | SanityReleaseMetadata | SystemRelease | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
-export type AllSanitySchemaTypes = SanityReleaseMetadata | SystemRelease | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityImageHotspot | SanityImageCrop | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint | Slug;
+// Source: ../app/src/lib/sanity/queries.ts
+// Variable: SITE_SETTINGS_QUERY
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{    logo{      alt,      asset,      crop,      hotspot,      "aspectRatio": asset->metadata.dimensions.aspectRatio    },    header{      navLinks[]{ _key, label, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },      cta{ label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") }    }  }
+export type SITE_SETTINGS_QUERY_RESULT = {
+  logo: {
+    alt: string;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    aspectRatio: number | null;
+  };
+  header: {
+    navLinks: Array<{
+      _key: string;
+      label: string;
+      href: string | "/" | null;
+    }> | null;
+    cta: {
+      label: string;
+      variant: "primary" | "secondary";
+      href: string | "/" | null;
+    } | null;
+  } | null;
+} | null;
+
+// Source: ../app/src/lib/sanity/queries.ts
+// Variable: PAGES_QUERY
+// Query: *[_type == "page" && defined(slug.current)]{    title,    "slug": slug.current,    seo{ title, description }  }
+export type PAGES_QUERY_RESULT = Array<{
+  title: string;
+  slug: string;
+  seo: {
+    title: string | null;
+    description: string;
+  };
+}>;
+
+// Query TypeMap
+declare global {
+  interface SanityQueries {
+    "\n  *[_type == \"siteSettings\" && _id == \"siteSettings\"][0]{\n    logo{\n      alt,\n      asset,\n      crop,\n      hotspot,\n      \"aspectRatio\": asset->metadata.dimensions.aspectRatio\n    },\n    header{\n      navLinks[]{ _key, label, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n      cta{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n    }\n  }\n": SITE_SETTINGS_QUERY_RESULT;
+    "\n  *[_type == \"page\" && defined(slug.current)]{\n    title,\n    \"slug\": slug.current,\n    seo{ title, description }\n  }\n": PAGES_QUERY_RESULT;
+  }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
+}
 

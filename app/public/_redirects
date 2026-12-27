@@ -1,0 +1,5 @@
+# 301 redirects from old URLs. Add one whenever a page's slug changes.
+/sponsor-donate/               /support/      301
+/about-boston-dragon-boat/     /about/        301
+/boston-dragon-boat-training/  /practices/    301
+/home/                         /              301

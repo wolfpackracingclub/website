@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+
+// Keep in step with SITE_NAME in studio/schemaTypes/objects/seo.ts.
+const siteName = "Wolfpack Racing Club";
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+// Tells Google who we are (name, sport, place) so it can show the club as an
+// organization in results. Only on the home page.
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  name: siteName,
+  url: Astro.site?.href,
+  sport: "Dragon boat racing",
+  description: "A competitive Boston dragon boat team and 501(c)(3) nonprofit.",
+  foundingDate: "2016",
+  nonprofitStatus: "Nonprofit501c3",
+  email: "info@wolfpackracingclub.org",
+  areaServed: "New England",
+  location: {
+    "@type": "Place",
+    name: "Fort Point Channel",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Boston",
+      addressRegion: "MA",
+      addressCountry: "US",
+    },
+  },
+};
+---
+
+<title>{fullTitle}</title>
+{description && <meta name="description" content={description} />}
+<link rel="canonical" href={canonicalUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={fullTitle} />
+{description && <meta property="og:description" content={description} />}
+<meta property="og:url" content={canonicalUrl} />
+{Astro.url.pathname === "/" && (
+  <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+)}

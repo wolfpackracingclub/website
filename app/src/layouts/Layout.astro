@@ -1,23 +1,34 @@
 ---
+import Navbar from "../components/layout/Navbar.astro";
+import Seo from "../components/layout/Seo.astro";
 import "../styles/global.css";
 
 interface Props {
   title: string;
+  description?: string;
 }
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <Seo title={title} description={description} />
   </head>
   <body>
-    <main>
+    <a
+      href="#main"
+      class="bg-ink text-brand sr-only rounded-md px-4 py-2 focus:not-sr-only focus:absolute focus:inset-s-2 focus:top-2 focus:z-10"
+    >
+      Skip to content
+    </a>
+    <Navbar />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
   </body>
