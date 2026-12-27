@@ -1,5 +1,19 @@
-import { defineField, defineType } from "sanity";
+import { defineField, defineType, type ValidationContext } from "sanity";
 import { LinkIcon } from "@sanity/icons/Link";
+
+type LinkType = "internal" | "external";
+
+// The `page` field shows for internal links and `url` for external ones.
+const hiddenUnless =
+  (linkType: LinkType) =>
+  ({ parent }: { parent?: { linkType?: string } }) =>
+    parent?.linkType !== linkType;
+
+// Required, but only when it's the field in use.
+const requiredWhen =
+  (linkType: LinkType, message: string) =>
+  (value: unknown, { parent }: ValidationContext) =>
+    (parent as { linkType?: string } | undefined)?.linkType === linkType && !value ? message : true;
 
 // Shared with `button`, which adds a `variant`.
 export const linkFields = [
@@ -21,27 +35,18 @@ export const linkFields = [
     name: "page",
     type: "reference",
     to: [{ type: "page" }],
-    hidden: ({ parent }) => parent?.linkType !== "internal",
-    validation: (rule) =>
-      rule.custom((value, { parent }) =>
-        (parent as { linkType?: string })?.linkType === "internal" && !value
-          ? "Choose a page"
-          : true,
-      ),
+    hidden: hiddenUnless("internal"),
+    validation: (rule) => rule.custom(requiredWhen("internal", "Choose a page")),
   }),
   defineField({
     name: "url",
     title: "URL",
     type: "url",
-    hidden: ({ parent }) => parent?.linkType !== "external",
+    hidden: hiddenUnless("external"),
     validation: (rule) =>
       rule
         .uri({ scheme: ["http", "https", "mailto"] })
-        .custom((value, { parent }) =>
-          (parent as { linkType?: string })?.linkType === "external" && !value
-            ? "Enter a URL"
-            : true,
-        ),
+        .custom(requiredWhen("external", "Enter a URL")),
   }),
 ];
 

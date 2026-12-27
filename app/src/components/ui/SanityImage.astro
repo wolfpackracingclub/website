@@ -5,15 +5,31 @@ import { urlFor } from "../../lib/sanity/image";
 
 interface Props {
   image: SanityImageSource & { alt: string; aspectRatio?: number | null };
-  /** Display width in CSS pixels. Height follows the image's aspect ratio. */
-  width: number;
+  /**
+   * The largest size it is shown at, in CSS pixels. Give width or height, not both;
+   * the other side follows the image's aspect ratio.
+   */
+  width?: number;
+  height?: number;
   class?: string;
   /** "eager" for images at the top of the page (logo, hero); otherwise lazy. */
   loading?: "eager" | "lazy";
 }
-const { image, width, class: className, loading = "lazy" } = Astro.props;
+const { image, class: className, loading = "lazy" } = Astro.props;
 
-const height = Math.round(width / (image.aspectRatio ?? 1));
+const ratio = image.aspectRatio ?? 1;
+let width: number;
+let height: number;
+if (Astro.props.width !== undefined && Astro.props.height === undefined) {
+  width = Astro.props.width;
+  height = Math.round(width / ratio);
+} else if (Astro.props.height !== undefined && Astro.props.width === undefined) {
+  height = Astro.props.height;
+  width = Math.round(height * ratio);
+} else {
+  throw new Error("SanityImage needs either width or height, not both.");
+}
+
 // The build downloads this URL (at 2x for sharp screens) and serves a WebP from
 // our own host, so visitors never load cdn.sanity.io.
 const src = urlFor(image)

@@ -1,9 +1,12 @@
 import { defineQuery } from "groq";
 
-// Turns a `link` or `button` into a URL. The page with slug "home" is served at "/".
+// The page with this slug is served at "/".
+export const HOME_SLUG = "home";
+
+// Turns a `link` or `button` into a URL.
 const HREF = `"href": select(
   linkType == "external" => url,
-  page->slug.current == "home" => "/",
+  page->slug.current == "${HOME_SLUG}" => "/",
   "/" + page->slug.current + "/"
 )`;
 

@@ -3,27 +3,18 @@ import CloseIcon from "../../assets/icons/close.svg";
 import MenuIcon from "../../assets/icons/menu.svg";
 import Button from "../ui/Button.astro";
 import SanityImage from "../ui/SanityImage.astro";
-import { sanityClient } from "../../lib/sanity/client";
-import { SITE_SETTINGS_QUERY } from "../../lib/sanity/queries";
+import { getSiteSettings } from "../../lib/sanity/siteSettings";
 
-const settings = await sanityClient.fetch(SITE_SETTINGS_QUERY);
-if (!settings) throw new Error("Site settings are not published in Sanity.");
-
-const { logo, header } = settings;
+const { logo, header } = await getSiteSettings();
 ---
 
-<header class="bg-brand text-ink px-4 py-4 font-sans text-base font-medium md:px-8">
+<header class="bg-brand text-ink px-4 py-3 font-sans text-base font-medium md:px-8">
   <nav
     aria-label="Main"
     class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:gap-x-6"
   >
     <a href="/" class="justify-self-start">
-      <SanityImage
-        image={logo}
-        width={Math.round(40 * (logo.aspectRatio ?? 1))}
-        loading="eager"
-        class="h-10 w-auto"
-      />
+      <SanityImage image={logo} height={24} loading="eager" class="h-4 w-auto md:h-6" />
     </a>
 
     <button
@@ -38,33 +29,49 @@ const { logo, header } = settings;
       <CloseIcon aria-hidden="true" class="hidden group-aria-expanded:block" />
     </button>
 
+    <!--
+      Mobile: the menu slides open by growing its grid row from 0 to full height
+      (CSS can't animate `display`). `invisible` keeps closed links out of the tab
+      order. Desktop: `md:contents` drops both wrappers so the links and CTA sit in
+      the nav's own grid columns.
+    -->
     <div
       id="main-menu"
-      class="col-span-full flex-col gap-3 py-3 max-md:hidden max-md:peer-aria-expanded:flex md:contents"
+      class:list={[
+        "col-span-full grid md:contents",
+        // Slide animation
+        "transition-[grid-template-rows,opacity,visibility]",
+        // Mobile, closed
+        "max-md:invisible max-md:grid-rows-[0fr] max-md:opacity-0",
+        // Mobile, open (the menu button has aria-expanded="true")
+        "max-md:peer-aria-expanded:visible max-md:peer-aria-expanded:grid-rows-[1fr] max-md:peer-aria-expanded:opacity-100",
+      ]}
     >
-      <ul class="flex flex-col md:col-start-2 md:flex-row md:gap-x-6">
-        {header?.navLinks?.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              aria-current={Astro.url.pathname === link.href ? "page" : undefined}
-              class="block py-3 underline-offset-4 hover:underline aria-[current=page]:underline md:py-0"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div class="flex min-h-0 flex-col gap-3 overflow-hidden md:contents">
+        <ul class="flex flex-col max-md:mt-3 md:col-start-2 md:flex-row md:gap-x-6">
+          {header?.navLinks?.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={Astro.url.pathname === link.href ? "page" : undefined}
+                class="block py-3 underline-offset-4 hover:underline aria-[current=page]:underline md:py-0"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-      {header?.cta && (
-        <Button
-          href={header.cta.href}
-          variant={header.cta.variant}
-          class="text-center md:col-start-3 md:justify-self-end"
-        >
-          {header.cta.label}
-        </Button>
-      )}
+        {header?.cta && (
+          <Button
+            href={header.cta.href}
+            variant={header.cta.variant}
+            class="text-center max-md:mb-3 md:col-start-3 md:justify-self-end"
+          >
+            {header.cta.label}
+          </Button>
+        )}
+      </div>
     </div>
   </nav>
 </header>
