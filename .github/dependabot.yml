@@ -12,3 +12,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    ignore:
+      # TypeScript 7 breaks @astrojs/check and typescript-eslint (Dec 2026).
+      # Remove once both support it.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
