@@ -2,6 +2,7 @@
 import Navbar from "../components/layout/Navbar.astro";
 import Seo from "../components/layout/Seo.astro";
 import Favicon from "../components/layout/Favicon.astro";
+import "@fontsource-variable/outfit";
 import "../styles/global.css";
 
 interface Props {
@@ -23,7 +24,7 @@ const { title, description } = Astro.props;
   <body>
     <a
       href="#main"
-      class="bg-ink text-brand sr-only rounded-md px-4 py-2 focus:not-sr-only focus:absolute focus:inset-s-2 focus:top-2 focus:z-10"
+      class="bg-primary text-text-inverse sr-only rounded-md px-4 py-2 focus:not-sr-only focus:absolute focus:inset-s-2 focus:top-2 focus:z-10"
     >
       Skip to content
     </a>

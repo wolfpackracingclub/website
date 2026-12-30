@@ -24,6 +24,7 @@ const PHOTO = `
 export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings" && _id == "siteSettings"][0]{
     logo{ ${PHOTO} },
+    logoText,
     favicon{ ${PHOTO} },
     header{
       navLinks[]{ _key, label, ${HREF} },

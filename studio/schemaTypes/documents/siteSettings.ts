@@ -39,7 +39,16 @@ export const siteSettings = defineType({
       name: "logo",
       type: "photo",
       group: "header",
+      description:
+        "Shown small (30 × 30 px) at the top left of every page. Use a square image; anything else is cropped to its middle.",
       validation: (rule) => rule.required().custom(requireAltText),
+    }),
+    defineField({
+      name: "logoText",
+      type: "string",
+      group: "header",
+      description: "The club name shown next to the logo.",
+      validation: (rule) => rule.required().max(20),
     }),
     defineField({
       name: "favicon",
