@@ -1,4 +1,5 @@
 ---
+import ArrowUpRightIcon from "../../assets/icons/arrow-up-right.svg";
 import XIcon from "../../assets/icons/x.svg";
 import MenuIcon from "../../assets/icons/menu.svg";
 import Button from "../ui/Button.astro";
@@ -79,7 +80,7 @@ const { logo, logoText, header } = await getSiteSettings();
           <Button
             href={header.cta.href}
             variant={header.cta.variant}
-            showIcon
+            icon={ArrowUpRightIcon}
             class="max-md:mb-3 md:col-start-3 md:ml-8 md:justify-self-end"
           >
             {header.cta.label}

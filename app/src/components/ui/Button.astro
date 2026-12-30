@@ -1,14 +1,15 @@
 ---
-import ArrowUpRightIcon from "../../assets/icons/arrow-up-right.svg";
+import type { SvgComponent } from "astro/types";
 import type { Button } from "../../lib/sanity/types";
 
 interface Props {
   href: string | null;
   variant?: Button["variant"];
-  showIcon?: boolean;
+  /** An icon imported from assets/icons, shown before the label. */
+  icon?: SvgComponent;
   class?: string;
 }
-const { href, variant = "primary", showIcon = false, class: className } = Astro.props;
+const { href, variant = "primary", icon: Icon, class: className } = Astro.props;
 
 const variants: Record<Button["variant"], string> = {
   primary: "bg-primary text-text-inverse hover:bg-primary/90",
@@ -24,6 +25,6 @@ const variants: Record<Button["variant"], string> = {
     className,
   ]}
 >
-  {showIcon && <ArrowUpRightIcon aria-hidden="true" class="size-4.5" />}
+  {Icon && <Icon aria-hidden="true" class="size-4.5" />}
   <slot />
 </a>
