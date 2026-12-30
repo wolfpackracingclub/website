@@ -1,0 +1,29 @@
+---
+import { getImage } from "astro:assets";
+import { getSiteSettings } from "../../lib/sanity/siteSettings";
+import { urlFor } from "../../lib/sanity/image";
+
+const { favicon } = await getSiteSettings();
+
+// The build downloads the icon from Sanity once and writes each size as a PNG on our own host.
+async function iconUrl(size: number, padding = 0) {
+  if (!favicon) return undefined;
+  let source = urlFor(favicon).width(size).height(size);
+  // iOS fills transparent areas with black, so its icon gets a white background and a margin
+  // (Sanity's pad shrinks the image inside the requested size).
+  if (padding) source = source.pad(padding).bg("fff");
+  const image = await getImage({ src: source.url(), width: size, height: size, format: "png" });
+  return image.src;
+}
+
+// 48 px for browser tabs and Google results (which want a multiple of 48), 192 px for Android, 180 px for iOS.
+const [tab, android, apple] = await Promise.all([iconUrl(48), iconUrl(192), iconUrl(180, 16)]);
+---
+
+{favicon && (
+  <>
+    <link rel="icon" href={tab} type="image/png" sizes="48x48" />
+    <link rel="icon" href={android} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={apple} />
+  </>
+)}
