@@ -9,7 +9,7 @@ import { getSiteSettings } from "../../lib/sanity/siteSettings";
 const { logo, logoText, header } = await getSiteSettings();
 ---
 
-<header class="border-border-dark-15 border-b px-4 py-3 text-base font-medium md:py-0">
+<header class="border-border-dark-15 border-b px-4 text-base font-medium">
   <nav
     aria-label="Main"
     class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:whitespace-nowrap"
@@ -17,7 +17,7 @@ const { logo, logoText, header } = await getSiteSettings();
     <a
       href="/"
       aria-label={`${logoText} home`}
-      class="flex items-center gap-2 justify-self-start md:pr-8"
+      class="flex h-20 items-center gap-2 justify-self-start md:pr-8"
     >
       <SanityImage
         image={logo}
@@ -62,9 +62,9 @@ const { logo, logoText, header } = await getSiteSettings();
       <div class="flex min-h-0 flex-col gap-3 overflow-hidden md:contents">
         <ul
           class:list={[
-            "flex flex-col max-md:mt-3",
+            "flex flex-col",
             // Desktop: centred links
-            "md:col-start-2 md:h-20 md:flex-row md:items-center md:justify-center md:gap-x-6 lg:gap-x-10",
+            "md:col-start-2 md:flex-row md:items-center md:justify-center md:gap-x-6 lg:gap-x-10",
           ]}
         >
           {header?.navLinks?.map((link) => (
@@ -85,7 +85,7 @@ const { logo, logoText, header } = await getSiteSettings();
             href={header.cta.href}
             variant={header.cta.variant}
             icon={ArrowUpRightIcon}
-            class="max-md:mb-3 md:col-start-3 md:ml-8 md:justify-self-end"
+            class="max-md:mb-6 md:col-start-3 md:ml-8 md:justify-self-end"
           >
             {header.cta.label}
           </Button>
