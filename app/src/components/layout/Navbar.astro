@@ -9,8 +9,11 @@ import { getSiteSettings } from "../../lib/sanity/siteSettings";
 const { logo, logoText, header } = await getSiteSettings();
 ---
 
-<header class="border-border-dark-15 bg-body text-text-default border-b px-4 py-3 text-base font-medium md:py-0">
-  <nav aria-label="Main" class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
+<header class="border-border-dark-15 border-b px-4 py-3 text-base font-medium md:py-0">
+  <nav
+    aria-label="Main"
+    class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:whitespace-nowrap"
+  >
     <a
       href="/"
       aria-label={`${logoText} home`}
@@ -18,11 +21,12 @@ const { logo, logoText, header } = await getSiteSettings();
     >
       <SanityImage
         image={logo}
+        width={30}
         height={30}
         loading="eager"
-        class="size-7.5 rounded-sm object-cover"
+        class="size-7.5 rounded-sm"
       />
-      <span class="text-xl font-bold">{logoText}</span>
+      <span class="text-xl font-bold uppercase">{logoText}</span>
     </a>
 
     <button

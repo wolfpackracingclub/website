@@ -211,7 +211,7 @@ Tailwind already ships a default theme: colours (`red-600`, `gray-100`…), a sp
 ### In practice
 
 1. **Pick very few values.** 1–2 brand colours, one text colour, one background. Use Tailwind's `gray-*` for borders and muted text.
-2. **Fonts:** at most two, self-hosted via Fontsource: `npm i @fontsource-variable/inter @fontsource-variable/oswald`, imported at the top of `Layout.astro`.
+2. **Fonts:** at most two, self-hosted via Fontsource: `npm i @fontsource-variable/inter @fontsource-variable/oswald`, imported at the top of `global.css`.
 3. **Don't customise spacing, sizes or breakpoints** unless something's missing.
 4. **Reuse by making components, not CSS classes.** Same classes 3 times → make a `ui/` component.
 5. **Install the "Tailwind CSS IntelliSense" VS Code extension** (`bradlc.vscode-tailwindcss`) for autocomplete of your own tokens.

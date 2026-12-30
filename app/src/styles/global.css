@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/outfit";
 
 @theme {
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
@@ -16,6 +17,10 @@
 }
 
 @layer base {
+  body {
+    @apply bg-body text-text-default;
+  }
+
   /* People who turn on "reduce motion" in their device settings get no animations
      anywhere. 0.01ms instead of none so transitionend/animationend still fire. */
   @media (prefers-reduced-motion: reduce) {

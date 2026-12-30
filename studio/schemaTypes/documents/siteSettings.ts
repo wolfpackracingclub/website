@@ -67,10 +67,10 @@ export const siteSettings = defineType({
         defineField({
           name: "navLinks",
           title: "Navigation links",
-          description: "Shown in this order. Drag to reorder.",
+          description: "Shown in this order. Drag to reorder. Up to 5, so they fit on tablets.",
           type: "array",
           of: [defineArrayMember({ type: "link" })],
-          validation: (rule) => rule.max(7),
+          validation: (rule) => rule.max(5),
         }),
         defineField({
           name: "cta",
