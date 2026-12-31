@@ -15,9 +15,8 @@ const requiredWhen =
   (value: unknown, { parent }: ValidationContext) =>
     (parent as { linkType?: string } | undefined)?.linkType === linkType && !value ? message : true;
 
-// Shared with `button`, which adds a `variant`.
-export const linkFields = [
-  defineField({ name: "label", type: "string", validation: (rule) => rule.required() }),
+// Where a link goes. `textLink` uses these alone; its label is the linked words.
+export const linkTargetFields = [
   defineField({
     name: "linkType",
     type: "string",
@@ -48,6 +47,12 @@ export const linkFields = [
         .uri({ scheme: ["http", "https", "mailto"] })
         .custom(requiredWhen("external", "Enter a URL")),
   }),
+];
+
+// Shared with `button`, which adds a `variant`.
+export const linkFields = [
+  defineField({ name: "label", type: "string", validation: (rule) => rule.required() }),
+  ...linkTargetFields,
 ];
 
 export const link = defineType({

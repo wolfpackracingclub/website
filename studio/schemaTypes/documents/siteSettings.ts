@@ -33,7 +33,7 @@ export const siteSettings = defineType({
   title: "Site settings",
   type: "document",
   icon: CogIcon,
-  groups: [{ name: "header", default: true }],
+  groups: [{ name: "header", default: true }, { name: "banners" }],
   fields: [
     defineField({
       name: "logo",
@@ -79,6 +79,14 @@ export const siteSettings = defineType({
           type: "button",
         }),
       ],
+    }),
+    defineField({
+      name: "banners",
+      type: "array",
+      group: "banners",
+      description:
+        "Announcements across the top of every page. Only one shows at a time: if several are active, the highest in this list wins. Drag to reorder.",
+      of: [defineArrayMember({ type: "banner" })],
     }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },

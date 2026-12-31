@@ -21,6 +21,9 @@ const PHOTO = `
   "aspectRatio": asset->metadata.dimensions.aspectRatio
 `;
 
+// Banner text, with each link turned into a URL.
+const BANNER_TEXT = `{ ..., markDefs[]{ ..., ${HREF} } }`;
+
 export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings" && _id == "siteSettings"][0]{
     logo{ ${PHOTO} },
@@ -29,6 +32,13 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     header{
       navLinks[]{ _key, label, ${HREF} },
       cta{ label, variant, ${HREF} }
+    },
+    "banners": banners[enabled != false && end > now()]{
+      _key,
+      start,
+      end,
+      text[]${BANNER_TEXT},
+      mobileText[]${BANNER_TEXT}
     }
   }
 `);
