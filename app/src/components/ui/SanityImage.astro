@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { SanityImageSource } from "@sanity/image-url";
-import { urlFor } from "../../lib/sanity/image";
+import { urlFor } from "@/lib/sanity/image";
 
 interface Props {
   /** A `photo` field queried with the PHOTO fragment from queries.ts. */
@@ -11,8 +11,9 @@ interface Props {
     aspectRatio?: number | null;
   };
   /**
-   * The largest size it is shown at, in CSS pixels. Give width or height, not both;
-   * the other side follows the image's aspect ratio.
+   * The largest size it is shown at, in CSS pixels. Give one and the other follows
+   * the image's aspect ratio; give both to crop to that exact size, keeping the crop
+   * and hotspot set in Studio.
    */
   width?: number;
   height?: number;
@@ -32,14 +33,17 @@ if (!image.alt) {
 const ratio = image.aspectRatio ?? 1;
 let width: number;
 let height: number;
-if (Astro.props.width !== undefined && Astro.props.height === undefined) {
+if (Astro.props.width !== undefined && Astro.props.height !== undefined) {
+  width = Astro.props.width;
+  height = Astro.props.height;
+} else if (Astro.props.width !== undefined) {
   width = Astro.props.width;
   height = Math.round(width / ratio);
-} else if (Astro.props.height !== undefined && Astro.props.width === undefined) {
+} else if (Astro.props.height !== undefined) {
   height = Astro.props.height;
   width = Math.round(height * ratio);
 } else {
-  throw new Error("SanityImage needs either width or height, not both.");
+  throw new Error("SanityImage needs a width, a height or both.");
 }
 
 // The build downloads this URL (at 2x for sharp screens) and serves a WebP from

@@ -1,9 +1,16 @@
 @import "tailwindcss";
+@import "@fontsource-variable/outfit";
 
 @theme {
-  --color-brand: #1f1f1f; /* near-black */
-  --color-ink: #f9f9f9;
-  --color-accent: #f22b95; /* pink; use black text on it (white fails WCAG AA) */
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Colours keep their Figma variable names: color/text-default → text-text-default. */
+  --color-body: #ffffff; /* page background */
+  --color-primary: #004da9;
+  --color-accent: #d6246e;
+  --color-text-default: #222222;
+  --color-text-inverse: #ffffff; /* text on dark or primary backgrounds */
+  --color-border-dark-15: rgb(34 34 34 / 15%);
 
   /* Every transition-* class uses these unless it sets duration-* or ease-* itself. */
   --default-transition-duration: 300ms;
@@ -11,6 +18,10 @@
 }
 
 @layer base {
+  body {
+    @apply bg-body text-text-default;
+  }
+
   /* People who turn on "reduce motion" in their device settings get no animations
      anywhere. 0.01ms instead of none so transitionend/animationend still fire. */
   @media (prefers-reduced-motion: reduce) {

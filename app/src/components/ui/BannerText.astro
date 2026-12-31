@@ -1,0 +1,36 @@
+---
+import ClockIcon from "@/assets/icons/clock.svg";
+import type { SITE_SETTINGS_QUERY_RESULT } from "@/lib/sanity/types";
+
+type Banner = NonNullable<NonNullable<SITE_SETTINGS_QUERY_RESULT>["banners"]>[number];
+
+interface Props {
+  text: Banner["text"];
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+
+// Each piece is plain text, linked text or a countdown.
+const pieces = text.flatMap(({ children, markDefs }) =>
+  (children ?? []).map((child) =>
+    child._type === "countdown"
+      ? { date: child.date }
+      : { text: child.text, href: markDefs?.find(({ _key }) => child.marks?.includes(_key))?.href },
+  ),
+);
+---
+
+<p class={className}>
+  {pieces.map(({ date, text, href }) =>
+    date ? (
+      <span class="-my-0.5 inline-flex align-top items-center gap-1.5 rounded-md bg-black/20 px-2.5 py-0.5 whitespace-nowrap">
+        <ClockIcon aria-hidden="true" class="size-4" />
+        <time data-countdown datetime={date} class="tabular-nums" />
+      </span>
+    ) : href ? (
+      <a href={href} class="underline hover:no-underline" set:text={text} />
+    ) : (
+      <Fragment set:text={text} />
+    ),
+  )}
+</p>

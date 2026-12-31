@@ -1,8 +1,23 @@
 import { page } from "./documents/page";
 import { siteSettings } from "./documents/siteSettings";
+import { banner } from "./objects/banner";
+import { bannerText } from "./objects/bannerText";
 import { button } from "./objects/button";
+import { countdown } from "./objects/countdown";
 import { link } from "./objects/link";
 import { photo } from "./objects/photo";
 import { seo } from "./objects/seo";
+import { textLink } from "./objects/textLink";
 
-export const schemaTypes = [page, siteSettings, link, button, seo, photo];
+export const schemaTypes = [
+  page,
+  siteSettings,
+  link,
+  button,
+  seo,
+  photo,
+  banner,
+  bannerText,
+  countdown,
+  textLink,
+];

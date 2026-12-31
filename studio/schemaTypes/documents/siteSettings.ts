@@ -6,7 +6,8 @@ import {
   type ImageValue,
 } from "sanity";
 import { CogIcon } from "@sanity/icons/Cog";
-import { requireAltText } from "../objects/photo";
+import { everyBannerShows } from "@/lib/bannerRules";
+import { requireAltText } from "@/schemaTypes/objects/photo";
 
 const MIN_ICON_SIZE = 512;
 
@@ -33,13 +34,22 @@ export const siteSettings = defineType({
   title: "Site settings",
   type: "document",
   icon: CogIcon,
-  groups: [{ name: "header", default: true }],
+  groups: [{ name: "header", default: true }, { name: "banners" }],
   fields: [
     defineField({
       name: "logo",
       type: "photo",
       group: "header",
+      description:
+        "Shown small (30 × 30 px) at the top left of every page. Use a square image; anything else is cropped to its middle.",
       validation: (rule) => rule.required().custom(requireAltText),
+    }),
+    defineField({
+      name: "logoText",
+      type: "string",
+      group: "header",
+      description: "The club name shown next to the logo.",
+      validation: (rule) => rule.required().max(20),
     }),
     defineField({
       name: "favicon",
@@ -58,10 +68,10 @@ export const siteSettings = defineType({
         defineField({
           name: "navLinks",
           title: "Navigation links",
-          description: "Shown in this order. Drag to reorder.",
+          description: "Shown in this order. Drag to reorder. Up to 5, so they fit on tablets.",
           type: "array",
           of: [defineArrayMember({ type: "link" })],
-          validation: (rule) => rule.max(7),
+          validation: (rule) => rule.max(5),
         }),
         defineField({
           name: "cta",
@@ -70,6 +80,15 @@ export const siteSettings = defineType({
           type: "button",
         }),
       ],
+    }),
+    defineField({
+      name: "banners",
+      type: "array",
+      group: "banners",
+      description:
+        "Announcements across the top of every page. Only one shows at a time: if several are active, the highest in this list wins. Drag to reorder.",
+      of: [defineArrayMember({ type: "banner" })],
+      validation: (rule) => rule.custom(everyBannerShows).warning(),
     }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },

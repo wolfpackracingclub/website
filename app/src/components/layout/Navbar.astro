@@ -1,20 +1,32 @@
 ---
-import XIcon from "../../assets/icons/x.svg";
-import MenuIcon from "../../assets/icons/menu.svg";
-import Button from "../ui/Button.astro";
-import SanityImage from "../ui/SanityImage.astro";
-import { getSiteSettings } from "../../lib/sanity/siteSettings";
+import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
+import XIcon from "@/assets/icons/x.svg";
+import MenuIcon from "@/assets/icons/menu.svg";
+import Button from "@/components/ui/Button.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { getSiteSettings } from "@/lib/sanity/siteSettings";
 
-const { logo, header } = await getSiteSettings();
+const { logo, logoText, header } = await getSiteSettings();
 ---
 
-<header class="bg-brand text-ink px-4 py-3 font-sans text-base font-medium md:px-8">
+<header class="border-border-dark-15 border-b px-4 text-base font-medium">
   <nav
     aria-label="Main"
-    class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:gap-x-6"
+    class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:gap-x-8 md:whitespace-nowrap"
   >
-    <a href="/" class="justify-self-start">
-      <SanityImage image={logo} height={24} loading="eager" class="h-4 w-auto md:h-6" />
+    <a
+      href="/"
+      aria-label={`${logoText} home`}
+      class="flex h-20 items-center gap-2 justify-self-start"
+    >
+      <SanityImage
+        image={logo}
+        width={30}
+        height={30}
+        loading="eager"
+        class="size-7.5 rounded-sm"
+      />
+      <span class="text-xl font-bold uppercase">{logoText}</span>
     </a>
 
     <button
@@ -48,7 +60,13 @@ const { logo, header } = await getSiteSettings();
       ]}
     >
       <div class="flex min-h-0 flex-col gap-3 overflow-hidden md:contents">
-        <ul class="flex flex-col max-md:mt-3 md:col-start-2 md:flex-row md:gap-x-6">
+        <ul
+          class:list={[
+            "flex flex-col",
+            // Desktop: centred links
+            "md:col-start-2 md:flex-row md:items-center md:justify-center md:gap-x-6 lg:gap-x-10",
+          ]}
+        >
           {header?.navLinks?.map((link) => (
             <li>
               <a
@@ -66,7 +84,9 @@ const { logo, header } = await getSiteSettings();
           <Button
             href={header.cta.href}
             variant={header.cta.variant}
-            class="text-center max-md:mb-3 md:col-start-3 md:justify-self-end"
+            size="small"
+            icon={ArrowUpRightIcon}
+            class="max-md:mb-6 md:col-start-3 md:justify-self-end"
           >
             {header.cta.label}
           </Button>

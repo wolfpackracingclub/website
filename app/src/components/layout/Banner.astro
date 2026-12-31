@@ -1,0 +1,88 @@
+---
+import BannerText from "@/components/ui/BannerText.astro";
+import { getSiteSettings } from "@/lib/sanity/siteSettings";
+
+const { banners } = await getSiteSettings();
+
+type Text = NonNullable<typeof banners>[number]["mobileText"];
+const hasText = (text: Text) =>
+  text?.some(({ children }) =>
+    children?.some((child) => child._type === "countdown" || child.text?.trim()),
+  );
+---
+
+{banners?.map((banner) => (
+  <aside
+    hidden
+    data-banner
+    data-start={banner.start}
+    data-end={banner.end}
+    aria-label="Announcement"
+    class="bg-accent text-text-inverse px-4 py-3 text-center text-base font-normal"
+  >
+    {banner.mobileText && hasText(banner.mobileText) ? (
+      <>
+        <BannerText text={banner.mobileText} class="md:hidden" />
+        <BannerText text={banner.text} class="max-md:hidden" />
+      </>
+    ) : (
+      <BannerText text={banner.text} />
+    )}
+  </aside>
+))}
+
+{/*
+ * Every current and upcoming banner is in the page, hidden; this shows the first one
+ * whose time it is. Inline so it runs before the page is drawn and nothing jumps.
+ */}
+{!!banners?.length && <script is:inline>
+  (() => {
+    const banners = [...document.querySelectorAll("[data-banner]")];
+    const countdowns = [...document.querySelectorAll("[data-countdown]")];
+    let clockError = 0; // server time minus this device's clock, in ms
+
+    const update = () => {
+      const now = Date.now() + clockError;
+      const active = banners.find(
+        ({ dataset }) => Date.parse(dataset.start) <= now && now < Date.parse(dataset.end),
+      );
+      for (const banner of banners) banner.hidden = banner !== active;
+
+      for (const countdown of countdowns) {
+        // Round up, so it only reads zero once the time has come.
+        const left = Math.max(0, Math.ceil((Date.parse(countdown.dateTime) - now) / 1000));
+        const pad = (number) => String(number).padStart(2, "0");
+        const days = Math.floor(left / 86400);
+        const hours = pad(Math.floor(left / 3600) % 24);
+        const minutes = pad(Math.floor(left / 60) % 60);
+        const text = `${days ? `${days}d ` : ""}${hours}h ${minutes}m ${pad(left % 60)}s`;
+        if (countdown.textContent !== text) countdown.textContent = text;
+      }
+    };
+
+    // Visitors' clocks can be wrong, so correct them with the time our server sends
+    // with every response. If that fails, the device's clock is used.
+    const syncClock = async () => {
+      try {
+        const response = await fetch("/robots.txt", { method: "HEAD", cache: "no-store" });
+        const serverTime = Date.parse(response.headers.get("date"));
+        if (serverTime) clockError = serverTime - Date.now();
+      } catch {
+        // Offline: keep the last known correction.
+      }
+      update();
+    };
+
+    // Runs on each new second; a plain 1s interval drifts and would skip some.
+    const tick = () => {
+      update();
+      setTimeout(tick, 1000 - ((Date.now() + clockError) % 1000));
+    };
+
+    tick();
+    syncClock();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncClock();
+    });
+  })();
+</script>}
