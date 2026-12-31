@@ -1,5 +1,32 @@
-import { defineArrayMember, defineField, defineType } from "sanity";
+import {
+  defineArrayMember,
+  defineField,
+  defineType,
+  type CustomValidator,
+  type ImageValue,
+} from "sanity";
 import { CogIcon } from "@sanity/icons/Cog";
+import { requireAltText } from "../objects/photo";
+
+const MIN_ICON_SIZE = 512;
+
+// Browsers and phones show the favicon as a square, from 16 px up to 512 px.
+const requireSquareIcon: CustomValidator<ImageValue | undefined> = async (value, context) => {
+  const assetId = value?.asset?._ref;
+  if (!assetId) return true;
+  const size = await context
+    .getClient({ apiVersion: "2026-12-01" })
+    .fetch<{ width: number; height: number } | null>(
+      `*[_id == $assetId][0].metadata.dimensions{ width, height }`,
+      { assetId },
+    );
+  if (!size) return true;
+  if (size.width !== size.height)
+    return `The icon must be square (this one is ${size.width} × ${size.height}).`;
+  if (size.width < MIN_ICON_SIZE)
+    return `The icon must be at least ${MIN_ICON_SIZE} × ${MIN_ICON_SIZE} px (this one is ${size.width}).`;
+  return true;
+};
 
 export const siteSettings = defineType({
   name: "siteSettings",
@@ -10,18 +37,17 @@ export const siteSettings = defineType({
   fields: [
     defineField({
       name: "logo",
-      type: "image",
+      type: "photo",
       group: "header",
-      fields: [
-        defineField({
-          name: "alt",
-          title: "Alternative text",
-          type: "string",
-          initialValue: "Wolfpack Racing Club",
-          validation: (rule) => rule.required(),
-        }),
-      ],
-      validation: (rule) => rule.required(),
+      validation: (rule) => rule.required().custom(requireAltText),
+    }),
+    defineField({
+      name: "favicon",
+      type: "photo",
+      group: "header",
+      description:
+        "The small icon in browser tabs, bookmarks and phone home screens. A square image at least 512 × 512 px, ideally with a transparent background.",
+      validation: (rule) => rule.required().custom(requireAltText).custom(requireSquareIcon),
     }),
     defineField({
       name: "header",

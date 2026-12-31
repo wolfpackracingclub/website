@@ -1,6 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
+import { media } from "sanity-plugin-media";
 import { CogIcon } from "@sanity/icons/Cog";
 import { schemaTypes } from "./schemaTypes";
 
@@ -28,6 +29,8 @@ export default defineConfig({
             ...S.documentTypeListItems().filter((item) => !singletonTypes.has(item.getId() ?? "")),
           ]),
     }),
+    // Media tab: upload, tag and add alt text to photos once, then pick them in any photo field.
+    media(),
     visionTool(),
   ],
 
