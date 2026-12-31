@@ -1,5 +1,6 @@
 import { defineField, defineType, type ValidationContext } from "sanity";
 import { LinkIcon } from "@sanity/icons/Link";
+import { isSwitchedOff } from "@/lib/switchedOff";
 
 type LinkType = "internal" | "external";
 
@@ -11,9 +12,11 @@ const hiddenUnless =
 
 // Required, but only when it's the field in use.
 const requiredWhen =
-  (linkType: LinkType, message: string) =>
-  (value: unknown, { parent }: ValidationContext) =>
-    (parent as { linkType?: string } | undefined)?.linkType === linkType && !value ? message : true;
+  (linkType: LinkType, message: string) => (value: unknown, context: ValidationContext) =>
+    (context.parent as { linkType?: string } | undefined)?.linkType !== linkType ||
+    !!value ||
+    isSwitchedOff(context) ||
+    message;
 
 // Where a link goes. `textLink` uses these alone; its label is the linked words.
 export const linkTargetFields = [

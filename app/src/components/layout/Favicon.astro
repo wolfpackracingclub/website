@@ -1,7 +1,7 @@
 ---
 import { getImage } from "astro:assets";
-import { getSiteSettings } from "../../lib/sanity/siteSettings";
-import { urlFor } from "../../lib/sanity/image";
+import { getSiteSettings } from "@/lib/sanity/siteSettings";
+import { urlFor } from "@/lib/sanity/image";
 
 const { favicon } = await getSiteSettings();
 

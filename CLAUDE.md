@@ -30,7 +30,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 
 - Group by what a thing is, never by page. Pages are Sanity documents, not files.
 - `pages/` holds only `[...slug].astro` and `404.astro`. Don't add hand-written pages.
-- Import from other folders with `@/` (`@/components/ui/Button.astro`), which points to `app/src/`; never `../`. Files in the same folder use `./`.
+- In both `app/` and `studio/`, import from other folders with `@/`, never `../`. It points to `app/src/` in the app (`@/components/ui/Button.astro`) and to `studio/` in the Studio (`@/lib/clubTime`). Files in the same folder use `./`.
 - No folder nesting beyond what's listed. No `index.ts` barrel files.
 
 ## Studio (`studio/schemaTypes/`)
@@ -47,6 +47,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 - Nav links, social links and footer text live in `siteSettings`. Fixed interface text (e.g. "Skip to content", "Open menu") is hardcoded in components; no i18n setup until translations are actually needed.
 - `siteSettings` also holds the `banners` list and a `season` field (e.g. "2026-27"; seasons cross calendar years) that editors set. Photo season tags use the same format.
 - Banners: each has an on/off switch and a start and end time, and the highest active one in the list shows. Every current and upcoming banner is built into the page hidden, and a small inline script in `Banner.astro` picks one using the server's time (from a response's `Date` header, since visitors' clocks can be wrong). Never rebuild on a schedule for this.
+- Banner rules are in `studio/lib/bannerRules.ts`. An error on any field stops all of Site settings from publishing, so use errors only for clear mistakes and warnings for the rest. Rules are skipped while a banner is off (`isSwitchedOff`).
 - Datetime fields use `options: CLUB_TIME` from `studio/lib/clubTime.ts`, so editors always enter Boston time.
 - Links inside rich text use the `textLink` annotation (the `link` fields without `label`).
 - Rates are a list of tier items (name, ages, price, optional note such as "summer only") so editors can add tiers without a developer. Avoid grid tables for them.
@@ -85,6 +86,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 - Reduced motion is handled once in `global.css` (`prefers-reduced-motion`); don't add `motion-reduce:` to elements.
 - Animation timing comes from `--default-transition-duration` and `--default-transition-timing-function` in `global.css`. Write `transition-*` without `duration-*`/`ease-*`, unless something deliberately needs to differ.
 - No JavaScript except when needed. Try to avoid it for a faster site: prefer HTML and CSS. When JS is needed, keep it to a small `<script>` tag. No UI framework (React etc.).
+- Spacing: to keep a distance between sibling items, put `gap-*` on their flex or grid parent, not margins or padding on the items (and not `space-x-*`/`space-y-*`). Padding is for space inside a component; margins are for one-off separations.
 - Mobile first: base classes for phones, `md:`/`lg:` for larger screens.
 - Accessibility: semantic elements (`nav`, `main`, `footer`, `button` for actions, `a` for links), `alt` on images, `aria-label` on icon-only links, `aria-current="page"` on the active nav link, no removed focus outlines.
 - Design comes last: don't polish visuals beyond the theme tokens until the club approves the design.

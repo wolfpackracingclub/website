@@ -1,27 +1,34 @@
 ---
 import type { SvgComponent } from "astro/types";
-import type { Button } from "../../lib/sanity/types";
+import type { Button } from "@/lib/sanity/types";
 
 interface Props {
   href: string | null;
   variant?: Button["variant"];
+  size?: "small" | "default";
   /** An icon imported from assets/icons, shown before the label. */
   icon?: SvgComponent;
   class?: string;
 }
-const { href, variant = "primary", icon: Icon, class: className } = Astro.props;
+const { href, variant = "primary", size = "default", icon: Icon, class: className } = Astro.props;
 
 const variants: Record<Button["variant"], string> = {
   primary: "bg-primary text-text-inverse hover:bg-primary/90",
   secondary: "border border-text-default hover:bg-text-default/10",
+};
+
+const sizes = {
+  small: "gap-2 px-4 py-2.5",
+  default: "gap-3 px-5 py-3.5",
 };
 ---
 
 <a
   href={href}
   class:list={[
-    "inline-flex items-center justify-center gap-3 rounded-sm px-5 py-3.5 text-base leading-5 font-normal",
+    "inline-flex items-center justify-center rounded-sm text-base leading-5 font-normal",
     variants[variant],
+    sizes[size],
     className,
   ]}
 >

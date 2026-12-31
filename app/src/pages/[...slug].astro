@@ -1,8 +1,8 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
-import Layout from "../layouts/Layout.astro";
-import { sanityClient } from "../lib/sanity/client";
-import { HOME_SLUG, PAGES_QUERY } from "../lib/sanity/queries";
+import Layout from "@/layouts/Layout.astro";
+import { sanityClient } from "@/lib/sanity/client";
+import { HOME_SLUG, PAGES_QUERY } from "@/lib/sanity/queries";
 
 export async function getStaticPaths() {
   const pages = await sanityClient.fetch(PAGES_QUERY);

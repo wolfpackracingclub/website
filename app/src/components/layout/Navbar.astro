@@ -1,10 +1,10 @@
 ---
-import ArrowUpRightIcon from "../../assets/icons/arrow-up-right.svg";
-import XIcon from "../../assets/icons/x.svg";
-import MenuIcon from "../../assets/icons/menu.svg";
-import Button from "../ui/Button.astro";
-import SanityImage from "../ui/SanityImage.astro";
-import { getSiteSettings } from "../../lib/sanity/siteSettings";
+import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
+import XIcon from "@/assets/icons/x.svg";
+import MenuIcon from "@/assets/icons/menu.svg";
+import Button from "@/components/ui/Button.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { getSiteSettings } from "@/lib/sanity/siteSettings";
 
 const { logo, logoText, header } = await getSiteSettings();
 ---
@@ -12,12 +12,12 @@ const { logo, logoText, header } = await getSiteSettings();
 <header class="border-border-dark-15 border-b px-4 text-base font-medium">
   <nav
     aria-label="Main"
-    class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:whitespace-nowrap"
+    class="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr] md:gap-x-8 md:whitespace-nowrap"
   >
     <a
       href="/"
       aria-label={`${logoText} home`}
-      class="flex h-20 items-center gap-2 justify-self-start md:pr-8"
+      class="flex h-20 items-center gap-2 justify-self-start"
     >
       <SanityImage
         image={logo}
@@ -84,8 +84,9 @@ const { logo, logoText, header } = await getSiteSettings();
           <Button
             href={header.cta.href}
             variant={header.cta.variant}
+            size="small"
             icon={ArrowUpRightIcon}
-            class="max-md:mb-6 md:col-start-3 md:ml-8 md:justify-self-end"
+            class="max-md:mb-6 md:col-start-3 md:justify-self-end"
           >
             {header.cta.label}
           </Button>

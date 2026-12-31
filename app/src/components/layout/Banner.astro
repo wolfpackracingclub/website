@@ -1,8 +1,14 @@
 ---
-import BannerText from "../ui/BannerText.astro";
-import { getSiteSettings } from "../../lib/sanity/siteSettings";
+import BannerText from "@/components/ui/BannerText.astro";
+import { getSiteSettings } from "@/lib/sanity/siteSettings";
 
 const { banners } = await getSiteSettings();
+
+type Text = NonNullable<typeof banners>[number]["mobileText"];
+const hasText = (text: Text) =>
+  text?.some(({ children }) =>
+    children?.some((child) => child._type === "countdown" || child.text?.trim()),
+  );
 ---
 
 {banners?.map((banner) => (
@@ -12,9 +18,9 @@ const { banners } = await getSiteSettings();
     data-start={banner.start}
     data-end={banner.end}
     aria-label="Announcement"
-    class="bg-accent text-text-inverse px-4 py-3 text-center text-base font-bold"
+    class="bg-accent text-text-inverse px-4 py-3 text-center text-base font-normal"
   >
-    {banner.mobileText?.length ? (
+    {banner.mobileText && hasText(banner.mobileText) ? (
       <>
         <BannerText text={banner.mobileText} class="md:hidden" />
         <BannerText text={banner.text} class="max-md:hidden" />

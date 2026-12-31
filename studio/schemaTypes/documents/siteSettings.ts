@@ -6,7 +6,8 @@ import {
   type ImageValue,
 } from "sanity";
 import { CogIcon } from "@sanity/icons/Cog";
-import { requireAltText } from "../objects/photo";
+import { everyBannerShows } from "@/lib/bannerRules";
+import { requireAltText } from "@/schemaTypes/objects/photo";
 
 const MIN_ICON_SIZE = 512;
 
@@ -87,6 +88,7 @@ export const siteSettings = defineType({
       description:
         "Announcements across the top of every page. Only one shows at a time: if several are active, the highest in this list wins. Drag to reorder.",
       of: [defineArrayMember({ type: "banner" })],
+      validation: (rule) => rule.custom(everyBannerShows).warning(),
     }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
