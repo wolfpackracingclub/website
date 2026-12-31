@@ -5,16 +5,31 @@ import type { Button } from "@/lib/sanity/types";
 interface Props {
   href: string | null;
   variant?: Button["variant"];
+  /** What the button sits on: "dark" for navy or photos. */
+  background?: "light" | "dark";
   size?: "small" | "default";
   /** An icon imported from assets/icons, shown before the label. */
   icon?: SvgComponent;
   class?: string;
 }
-const { href, variant = "primary", size = "default", icon: Icon, class: className } = Astro.props;
+const {
+  href,
+  variant = "primary",
+  background = "light",
+  size = "default",
+  icon: Icon,
+  class: className,
+} = Astro.props;
 
-const variants: Record<Button["variant"], string> = {
-  primary: "bg-primary text-text-inverse hover:bg-primary/90",
-  secondary: "border border-text-default hover:bg-text-default/10",
+const variants: Record<"light" | "dark", Record<Button["variant"], string>> = {
+  light: {
+    primary: "bg-primary text-text-inverse hover:bg-primary/90",
+    secondary: "border border-text-default hover:bg-text-default/10",
+  },
+  dark: {
+    primary: "bg-white text-blue-800 hover:bg-white/90",
+    secondary: "border border-white text-text-inverse hover:bg-white/10",
+  },
 };
 
 const sizes = {
@@ -27,7 +42,7 @@ const sizes = {
   href={href}
   class:list={[
     "inline-flex items-center justify-center rounded-sm text-base leading-5 font-normal",
-    variants[variant],
+    variants[background][variant],
     sizes[size],
     className,
   ]}

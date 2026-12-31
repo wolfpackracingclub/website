@@ -1,0 +1,14 @@
+---
+import Container from "@/components/ui/Container.astro";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<div class="bg-blue-800 text-text-inverse flex min-h-40 items-center py-10 lg:min-h-60">
+  <Container>
+    <h1>{title}</h1>
+  </Container>
+</div>

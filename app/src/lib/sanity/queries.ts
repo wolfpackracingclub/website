@@ -18,7 +18,8 @@ const PHOTO = `
   hotspot,
   "alt": asset->altText,
   "filename": asset->originalFilename,
-  "aspectRatio": asset->metadata.dimensions.aspectRatio
+  "aspectRatio": asset->metadata.dimensions.aspectRatio,
+  "width": asset->metadata.dimensions.width
 `;
 
 // Banner text, with each link turned into a URL.
@@ -47,6 +48,17 @@ export const PAGES_QUERY = defineQuery(`
   *[_type == "page" && defined(slug.current)]{
     title,
     "slug": slug.current,
-    seo{ title, description }
+    seo{ title, description },
+    sections[]{
+      _key,
+      _type,
+      _type == "hero" => {
+        eyebrow,
+        heading,
+        photo{ ${PHOTO} },
+        buttons[]{ _key, label, variant, ${HREF} },
+        text
+      }
+    }
   }
 `);
