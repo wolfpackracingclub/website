@@ -26,7 +26,7 @@ const hasHero = page.sections?.some(({ _type }) => _type === "hero");
 ---
 
 <Layout title={page.seo?.title ?? page.title} description={page.seo?.description}>
-  {!hasHero && <PageHeader title={page.title} />}
+  {!hasHero && <PageHeader title={page.title} photo={page.headerPhoto} />}
   {page.sections?.map((section) => {
     const Section = components[section._type];
     return <Section section={section} />;

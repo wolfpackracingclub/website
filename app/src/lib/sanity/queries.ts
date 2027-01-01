@@ -48,6 +48,7 @@ export const PAGES_QUERY = defineQuery(`
   *[_type == "page" && defined(slug.current)]{
     title,
     "slug": slug.current,
+    headerPhoto{ ${PHOTO} },
     seo{ title, description },
     sections[]{
       _key,

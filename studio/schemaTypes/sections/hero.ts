@@ -11,20 +11,20 @@ export const hero = defineType({
     defineField({
       name: "eyebrow",
       type: "string",
-      description: 'Optional. The small line above the heading, e.g. "Boston dragon boat team".',
+      description: 'Optional. The small label below the heading, e.g. "Boston dragon boat team".',
     }),
     defineField({ name: "heading", type: "string", validation: (rule) => rule.required() }),
     defineField({
       name: "photo",
       type: "photo",
       description:
-        "A wide photo, ideally 2000px across. The bottom fades into navy behind the text, so pick one with faces in the top half, and set the hotspot on them.",
+        "A wide photo, ideally 2000px across. It sits behind the text under a dark navy tint. Set the hotspot on the part that should stay in view.",
       validation: (rule) => rule.required().custom(requireAltText),
     }),
     defineField({
       name: "buttons",
       type: "array",
-      description: "Optional, up to two. Primary is solid white and secondary is outlined.",
+      description: "Optional, up to two. Not shown on the site for now.",
       of: [defineArrayMember({ type: "button" })],
       validation: (rule) => rule.max(2),
     }),
@@ -32,7 +32,7 @@ export const hero = defineType({
       name: "text",
       type: "text",
       rows: 4,
-      description: "Optional. A short introduction shown under the photo.",
+      description: "Optional. A short introduction shown along the bottom of the photo.",
     }),
   ],
   preview: {

@@ -16,6 +16,15 @@ export const page = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "headerPhoto",
+      type: "photo",
+      description:
+        "Optional. A wide photo, ideally 2000px across, shown behind the page title under a navy tint. Without one, the background is plain navy.",
+      // A hero has its own photo and replaces the page title.
+      hidden: ({ document }) =>
+        (document?.sections as { _type: string }[] | undefined)?.[0]?._type === "hero",
+    }),
+    defineField({
       name: "sections",
       type: "array",
       description: "The page's content, from top to bottom. Drag to reorder.",

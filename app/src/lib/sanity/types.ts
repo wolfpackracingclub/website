@@ -139,6 +139,7 @@ export type Page = {
   _rev: string;
   title: string;
   slug: Slug;
+  headerPhoto?: Photo;
   sections?: Array<{
     _key: string;
   } & Hero>;
@@ -412,10 +413,19 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 
 // Source: ../app/src/lib/sanity/queries.ts
 // Variable: PAGES_QUERY
-// Query: *[_type == "page" && defined(slug.current)]{    title,    "slug": slug.current,    seo{ title, description },    sections[]{      _key,      _type,      _type == "hero" => {        eyebrow,        heading,        photo{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },        buttons[]{ _key, label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },        text      }    }  }
+// Query: *[_type == "page" && defined(slug.current)]{    title,    "slug": slug.current,    headerPhoto{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },    seo{ title, description },    sections[]{      _key,      _type,      _type == "hero" => {        eyebrow,        heading,        photo{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },        buttons[]{ _key, label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },        text      }    }  }
 export type PAGES_QUERY_RESULT = Array<{
   title: string;
   slug: string;
+  headerPhoto: {
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    alt: string | null;
+    filename: string | null;
+    aspectRatio: number | null;
+    width: number | null;
+  } | null;
   seo: {
     title: string | null;
     description: string;
@@ -448,7 +458,7 @@ export type PAGES_QUERY_RESULT = Array<{
 declare global {
   interface SanityQueries {
     "\n  *[_type == \"siteSettings\" && _id == \"siteSettings\"][0]{\n    logo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n    logoText,\n    favicon{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n    header{\n      navLinks[]{ _key, label, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n      cta{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n    },\n    \"banners\": banners[enabled != false && end > now()]{\n      _key,\n      start,\n      end,\n      text[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n      mobileText[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } }\n    }\n  }\n": SITE_SETTINGS_QUERY_RESULT;
-    "\n  *[_type == \"page\" && defined(slug.current)]{\n    title,\n    \"slug\": slug.current,\n    seo{ title, description },\n    sections[]{\n      _key,\n      _type,\n      _type == \"hero\" => {\n        eyebrow,\n        heading,\n        photo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n        buttons[]{ _key, label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n        text\n      }\n    }\n  }\n": PAGES_QUERY_RESULT;
+    "\n  *[_type == \"page\" && defined(slug.current)]{\n    title,\n    \"slug\": slug.current,\n    headerPhoto{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n    seo{ title, description },\n    sections[]{\n      _key,\n      _type,\n      _type == \"hero\" => {\n        eyebrow,\n        heading,\n        photo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n        buttons[]{ _key, label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n        text\n      }\n    }\n  }\n": PAGES_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

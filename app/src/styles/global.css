@@ -11,6 +11,7 @@
   --color-primary: #004da9;
   --color-accent: #d6246e;
   --color-blue-800: #00254c; /* hero and page headers */
+  --color-theme-light: #f3f3f3; /* light boxes, e.g. the hero label */
   --color-text-default: #222222;
   --color-text-inverse: #ffffff; /* text on dark or primary backgrounds */
   --color-border-dark-15: rgb(34 34 34 / 15%);
