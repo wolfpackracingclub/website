@@ -1,0 +1,35 @@
+---
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import TextBlock from "@/components/ui/TextBlock.astro";
+import type { PAGES_QUERY_RESULT } from "@/lib/sanity/types";
+
+type Section = NonNullable<PAGES_QUERY_RESULT[number]["sections"]>[number];
+
+interface Props {
+  section: Extract<Section, { _type: "splitSection" }>;
+}
+const { items } = Astro.props.section;
+const hasOnePhoto = items.filter(({ _type }) => _type === "photo").length === 1;
+---
+
+{/* The hero or page header is the first thing on the page, so sections go white, grey, white… */}
+<section class="odd:bg-theme-light py-16 lg:py-25">
+  <Container class="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-16 xl:gap-24">
+    {items.map((item) =>
+      item._type === "photo" ? (
+        <SanityImage
+          image={item}
+          sizes="(min-width: 90rem) 596px, (min-width: 48rem) 50vw, 100vw"
+          class:list={[
+            "aspect-5/4 w-full rounded-4xl object-cover",
+            // A single photo goes above the text on phones, whichever side it's on.
+            hasOnePhoto && "max-md:order-first",
+          ]}
+        />
+      ) : (
+        <TextBlock block={item} />
+      ),
+    )}
+  </Container>
+</section>

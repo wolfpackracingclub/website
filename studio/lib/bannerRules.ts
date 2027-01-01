@@ -18,7 +18,7 @@ type TextRule = CustomValidator<BannerText | undefined>;
 type DateRule = CustomValidator<string | undefined>;
 
 // About what fits on one line of a 360px wide phone. A countdown is as wide as 23 letters.
-const PHONE_LINE = 40;
+const PHONE_LINE = 44;
 const COUNTDOWN_LENGTH = 23;
 
 const childrenOf = (text?: BannerText) => (text ?? []).flatMap((block) => block.children ?? []);

@@ -1,17 +1,18 @@
 @import "tailwindcss";
 @import "@fontsource-variable/josefin-sans";
-@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/outfit";
 
 @theme {
-  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif; /* body text */
-  --font-heading: "Josefin Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif; /* everything else */
+  --font-heading:
+    "Josefin Sans Variable", ui-sans-serif, system-ui, sans-serif; /* heroes and logo text */
 
   /* Colours keep their Figma variable names: color/text-default → text-text-default. */
   --color-body: #ffffff; /* page background */
   --color-primary: #004da9;
   --color-accent: #d6246e;
   --color-blue-800: #00254c; /* hero and page headers */
-  --color-theme-light: #f3f3f3; /* light boxes, e.g. the hero label */
+  --color-theme-light: #f3f3f3; /* every other section, and light boxes such as the hero label */
   --color-text-default: #222222;
   --color-text-inverse: #ffffff; /* text on dark or primary backgrounds */
   --color-border-dark-15: rgb(34 34 34 / 15%);
@@ -29,11 +30,15 @@
   h1,
   h2,
   h3 {
-    @apply font-heading font-bold;
+    @apply font-bold;
   }
 
   h1 {
-    @apply text-[2rem]/9 lg:text-[2.75rem]/12;
+    @apply font-heading text-[2rem]/9 lg:text-[2.75rem]/12;
+  }
+
+  h2 {
+    @apply text-[2rem]/10 font-normal lg:text-[2.75rem]/14;
   }
 
   /* People who turn on "reduce motion" in their device settings get no animations

@@ -22,8 +22,8 @@ const PHOTO = `
   "width": asset->metadata.dimensions.width
 `;
 
-// Banner text, with each link turned into a URL.
-const BANNER_TEXT = `{ ..., markDefs[]{ ..., ${HREF} } }`;
+// Rich text, with each link turned into a URL.
+const RICH_TEXT = `{ ..., markDefs[]{ ..., ${HREF} } }`;
 
 export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings" && _id == "siteSettings"][0]{
@@ -38,8 +38,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
       _key,
       start,
       end,
-      text[]${BANNER_TEXT},
-      mobileText[]${BANNER_TEXT}
+      text[]${RICH_TEXT},
+      mobileText[]${RICH_TEXT}
     }
   }
 `);
@@ -59,6 +59,19 @@ export const PAGES_QUERY = defineQuery(`
         photo{ ${PHOTO} },
         buttons[]{ _key, label, variant, ${HREF} },
         text
+      },
+      _type == "splitSection" => {
+        items[]{
+          _key,
+          _type,
+          _type == "photo" => { ${PHOTO} },
+          _type == "textBlock" => {
+            heading,
+            description[]${RICH_TEXT},
+            checklist,
+            buttons[]{ _key, label, variant, ${HREF} }
+          }
+        }
       }
     }
   }
