@@ -11,12 +11,15 @@ import { photo } from "./objects/photo";
 import { photoCard } from "./objects/photoCard";
 import { richText } from "./objects/richText";
 import { seo } from "./objects/seo";
+import { stat } from "./objects/stat";
 import { textBlock } from "./objects/textBlock";
 import { textLink } from "./objects/textLink";
 import { calloutSection } from "./sections/calloutSection";
 import { cardCarousel } from "./sections/cardCarousel";
 import { hero } from "./sections/hero";
 import { splitSection } from "./sections/splitSection";
+import { statList } from "./sections/statList";
+import { textSection } from "./sections/textSection";
 
 export const schemaTypes = [
   page,
@@ -34,8 +37,11 @@ export const schemaTypes = [
   countdown,
   textLink,
   textBlock,
+  stat,
   hero,
   splitSection,
+  textSection,
+  statList,
   cardCarousel,
   calloutSection,
 ];

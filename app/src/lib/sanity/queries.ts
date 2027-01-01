@@ -25,6 +25,14 @@ const PHOTO = `
 // Rich text, with each link turned into a URL.
 const RICH_TEXT = `{ ..., markDefs[]{ ..., ${HREF} } }`;
 
+// The fields that `textBlock` and `textSection` share.
+const TEXT_BLOCK = `
+  heading,
+  description[]${RICH_TEXT},
+  checklist,
+  buttons[]{ _key, label, variant, ${HREF} }
+`;
+
 export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_type == "siteSettings" && _id == "siteSettings"][0]{
     logo{ ${PHOTO} },
@@ -70,13 +78,12 @@ export const PAGES_QUERY = defineQuery(`
           _key,
           _type,
           _type == "photo" => { ${PHOTO} },
-          _type == "textBlock" => {
-            heading,
-            description[]${RICH_TEXT},
-            checklist,
-            buttons[]{ _key, label, variant, ${HREF} }
-          }
+          _type == "textBlock" => { ${TEXT_BLOCK} }
         }
+      },
+      _type == "textSection" => { ${TEXT_BLOCK} },
+      _type == "statList" => {
+        stats[]{ _key, value, label }
       },
       _type == "cardCarousel" => {
         heading,

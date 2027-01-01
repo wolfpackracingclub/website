@@ -37,9 +37,11 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 
 - `documents/`: `page`, `callout`, `siteSettings` (a singleton).
 - `sections/`: one file per section type; the same name as its component (`hero.ts` ↔ `Hero.astro`, `faqList.ts` ↔ `FaqList.astro`). Planned types include `embed` (generic, for Zeffy and other iframes), `schedule` and `rates`.
-- `objects/`: reusable fields (`seo`, `link`, `linkGroup`, `textLink`, `richText`, `textBlock`, `button`, `photo`, `photoCard`, `banner`…). Helpers shared by schemas go in `studio/lib/`.
+- `objects/`: reusable fields (`seo`, `link`, `linkGroup`, `textLink`, `richText`, `textBlock`, `button`, `photo`, `photoCard`, `stat`, `banner`…). Helpers shared by schemas go in `studio/lib/`.
 - A new section is always built as a pair: schema + component in the same change, wired into `page.sections` and the `_type` → component map in `[...slug].astro`, then `npm run typegen` (in `studio/`) re-run. Queries use `defineQuery` from `groq` with unique names (`*_QUERY`); `sanityClient.fetch` is then typed automatically.
 - `splitSection` holds exactly two items side by side: a `textBlock` (heading, description, checklist, buttons) or a `photo`. To allow something new in it (e.g. `embed`), add the type to its `items` and to `SplitSection.astro`; don't make another two-column section.
+- `textSection` is the same text on its own, across the page. It shares `textBlockFields` with `textBlock`, so a change there applies to both.
+- `statList` is two or three `stat`s (a large value and a short label) in a full-width box with rounded corners. The box is white or grey by position like any other section; the `<section>` behind it has the opposite colour, so the corners blend into the sections above and below.
 - `cardCarousel` is a sideways-scrolling row of at least three `photoCard`s (text on a photo, no tint). The card shape (3:4) is set in `PhotoCard.astro` and in `studio/lib/cardPhoto.ts`, which drives the crop preview and the photo warning; change both together.
 - `calloutSection` shows a `callout` document (heading, one-line description, button) in a box. Callouts are shared: editing one changes every page that shows it, and a page that needs other words gets its own callout.
 - Section backgrounds alternate white and grey by position (`nth-of-type-[odd]:bg-theme-light` on the `<section>`), never by an editor field. It counts `<section>` elements only, because a component's `<script>` ends up between them; `odd:` would count that too.

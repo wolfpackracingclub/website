@@ -1,0 +1,30 @@
+---
+import Container from "@/components/ui/Container.astro";
+import type { SectionOf } from "@/lib/sanity/sections";
+
+interface Props {
+  section: SectionOf<"statList">;
+}
+const { stats } = Astro.props.section;
+---
+
+{/*
+  The box has the usual white or grey for its position. The section behind it has the
+  other one, so the rounded corners blend into the sections above and below.
+*/}
+<section class="group nth-of-type-[even]:bg-theme-light">
+  <div class="bg-body group-nth-of-type-[odd]:bg-theme-light rounded-card py-10 lg:py-20">
+    <Container>
+      {/* Phones: equal columns. Larger screens: spread from edge to edge. */}
+      <dl class="grid auto-cols-fr grid-flow-col gap-3 md:flex md:justify-between md:gap-8">
+        {stats.map(({ value, label }) => (
+          // Reversed because a <dt> has to come before its <dd>.
+          <div class="flex flex-col-reverse justify-end gap-1 md:gap-2">
+            <dt class="text-text-default/70 text-sm/5 md:text-lg/7">{label}</dt>
+            <dd class="text-[2rem]/10 font-bold lg:text-[3.25rem]/16.25">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </Container>
+  </div>
+</section>
