@@ -6,9 +6,12 @@ import { button } from "./objects/button";
 import { countdown } from "./objects/countdown";
 import { link } from "./objects/link";
 import { photo } from "./objects/photo";
+import { photoCard } from "./objects/photoCard";
+import { richText } from "./objects/richText";
 import { seo } from "./objects/seo";
 import { textBlock } from "./objects/textBlock";
 import { textLink } from "./objects/textLink";
+import { cardCarousel } from "./sections/cardCarousel";
 import { hero } from "./sections/hero";
 import { splitSection } from "./sections/splitSection";
 
@@ -19,6 +22,8 @@ export const schemaTypes = [
   button,
   seo,
   photo,
+  photoCard,
+  richText,
   banner,
   bannerText,
   countdown,
@@ -26,4 +31,5 @@ export const schemaTypes = [
   textBlock,
   hero,
   splitSection,
+  cardCarousel,
 ];

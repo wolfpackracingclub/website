@@ -72,6 +72,11 @@ export const PAGES_QUERY = defineQuery(`
             buttons[]{ _key, label, variant, ${HREF} }
           }
         }
+      },
+      _type == "cardCarousel" => {
+        heading,
+        description[]${RICH_TEXT},
+        cards[]{ _key, title, subtitle, description, photo{ ${PHOTO} } }
       }
     }
   }
