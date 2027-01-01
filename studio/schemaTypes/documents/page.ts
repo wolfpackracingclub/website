@@ -34,6 +34,8 @@ export const page = defineType({
         defineArrayMember({ type: "textSection" }),
         defineArrayMember({ type: "statList" }),
         defineArrayMember({ type: "cardCarousel" }),
+        defineArrayMember({ type: "textCards" }),
+        defineArrayMember({ type: "seasonCarousel" }),
         defineArrayMember({ type: "calloutSection" }),
       ],
       validation: (rule) =>
