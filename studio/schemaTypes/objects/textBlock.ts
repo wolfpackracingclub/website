@@ -11,19 +11,8 @@ export const textBlock = defineType({
     defineField({ name: "heading", type: "string", validation: (rule) => rule.required() }),
     defineField({
       name: "description",
-      type: "array",
+      type: "richText",
       description: "Optional. Select words to make them bold or link them.",
-      of: [
-        defineArrayMember({
-          type: "block",
-          styles: [{ title: "Normal", value: "normal" }],
-          lists: [],
-          marks: {
-            decorators: [{ title: "Bold", value: "strong" }],
-            annotations: [{ type: "textLink" }],
-          },
-        }),
-      ],
     }),
     defineField({
       name: "checklist",

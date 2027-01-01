@@ -28,7 +28,11 @@ export const page = defineType({
       name: "sections",
       type: "array",
       description: "The page's content, from top to bottom. Drag to reorder.",
-      of: [defineArrayMember({ type: "hero" }), defineArrayMember({ type: "splitSection" })],
+      of: [
+        defineArrayMember({ type: "hero" }),
+        defineArrayMember({ type: "splitSection" }),
+        defineArrayMember({ type: "cardCarousel" }),
+      ],
       validation: (rule) =>
         rule.custom((sections: { _type: string; _key: string }[] | undefined) => {
           const misplaced = sections?.slice(1).find(({ _type }) => _type === "hero");

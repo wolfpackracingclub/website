@@ -1,0 +1,24 @@
+---
+import SanityImage from "@/components/ui/SanityImage.astro";
+import type { SectionOf } from "@/lib/sanity/sections";
+
+interface Props {
+  card: SectionOf<"cardCarousel">["cards"][number];
+}
+const { title, subtitle, description, photo } = Astro.props.card;
+---
+
+{/* There's no tint over the photo, so the text has a shadow to lift it off busy spots. */}
+<article class="bg-blue-800 text-text-inverse rounded-card relative isolate flex aspect-3/4 flex-col justify-between gap-8 overflow-hidden p-7 text-shadow-on-photo">
+  <SanityImage
+    image={photo}
+    width={380}
+    height={507}
+    class="absolute inset-0 -z-10 size-full object-cover"
+  />
+  <div class="flex flex-col gap-2">
+    <h3 class="text-2xl font-semibold md:text-3xl">{title}</h3>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+  {description && <p class="text-lg/6.5">{description}</p>}
+</article>

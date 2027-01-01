@@ -1,9 +1,8 @@
 ---
-import type { TextBlock } from "./TextBlock.astro";
+import type { RichText } from "@/lib/sanity/sections";
 
 interface Props {
-  /** Paragraphs with bold words and links, queried with the RICH_TEXT fragment. */
-  text: NonNullable<TextBlock["description"]>;
+  text: RichText;
   class?: string;
 }
 const { text, class: className } = Astro.props;

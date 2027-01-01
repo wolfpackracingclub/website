@@ -1,6 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
+import CardCarousel from "@/components/sections/CardCarousel.astro";
 import Hero from "@/components/sections/Hero.astro";
 import SplitSection from "@/components/sections/SplitSection.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -20,7 +21,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props;
 
 // Sanity section type → component.
-const components = { hero: Hero, splitSection: SplitSection };
+const components = { hero: Hero, splitSection: SplitSection, cardCarousel: CardCarousel };
 
 // The hero has the page's <h1>; every other page gets one from its title.
 const hasHero = page.sections?.some(({ _type }) => _type === "hero");

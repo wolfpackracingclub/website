@@ -23,7 +23,7 @@ const pieces = text.flatMap(({ children, markDefs }) =>
 <p class={className}>
   {pieces.map(({ date, text, href }) =>
     date ? (
-      <span class="-my-0.5 inline-flex align-top items-center gap-1.5 rounded-md bg-black/20 px-2.5 py-0.5 whitespace-nowrap">
+      <span class="-my-0.5 inline-flex align-top items-center gap-1.5 rounded-md bg-text-default/20 px-2.5 py-0.5 whitespace-nowrap">
         <ClockIcon aria-hidden="true" class="size-4" />
         <time data-countdown datetime={date} class="tabular-nums" />
       </span>

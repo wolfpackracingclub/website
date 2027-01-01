@@ -13,7 +13,8 @@ const { title } = Astro.props;
 const photo = Astro.props.photo?.asset ? Astro.props.photo : null;
 ---
 
-<div class="bg-blue-800 text-text-inverse relative isolate">
+{/* A <section> so that the sections after it alternate colours as they do after a hero. */}
+<section class="bg-blue-800 text-text-inverse relative isolate">
   {photo && (
     <SanityImage
       image={photo}
@@ -23,9 +24,9 @@ const photo = Astro.props.photo?.asset ? Astro.props.photo : null;
     />
   )}
   {/* The navy tint keeps the title readable over any photo. */}
-  <div class="flex min-h-64 items-center bg-blue-800/65 py-10 text-center lg:min-h-112.5">
+  <div class="flex min-h-54 items-center bg-blue-800/65 py-10 text-center md:min-h-64 lg:min-h-112.5">
     <Container>
       <h1>{title}</h1>
     </Container>
   </div>
-</div>
+</section>

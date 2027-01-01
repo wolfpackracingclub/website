@@ -20,6 +20,8 @@
   --radius-control: 0.5rem; /* small things: buttons, labels */
   --radius-card: 1rem; /* large things: photos, cards */
 
+  --text-shadow-on-photo: 0 1px 6px rgb(0 0 0 / 60%); /* white text on a photo without a tint */
+
   /* Every transition-* class uses these unless it sets duration-* or ease-* itself. */
   --default-transition-duration: 300ms;
   --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1); /* ease-out */
@@ -37,7 +39,7 @@
   }
 
   h1 {
-    @apply font-heading text-[2rem]/9 lg:text-[2.75rem]/12;
+    @apply font-heading text-4xl/11.25 lg:text-[2.75rem]/12;
   }
 
   h2 {

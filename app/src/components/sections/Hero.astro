@@ -1,12 +1,10 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
-import type { PAGES_QUERY_RESULT } from "@/lib/sanity/types";
-
-type Section = NonNullable<PAGES_QUERY_RESULT[number]["sections"]>[number];
+import type { SectionOf } from "@/lib/sanity/sections";
 
 interface Props {
-  section: Extract<Section, { _type: "hero" }>;
+  section: SectionOf<"hero">;
 }
 // The section can also have `buttons`; the current design doesn't show them.
 const { eyebrow, heading, photo, text } = Astro.props.section;
@@ -23,16 +21,16 @@ const { eyebrow, heading, photo, text } = Astro.props.section;
   {/* The navy tint keeps the text readable over any photo. */}
   <div class="bg-blue-800/80">
     <Container>
-      <div class="flex flex-col items-center gap-6 py-24 text-center lg:gap-8 lg:py-40">
-        <h1 class="text-[2.5rem]/12 lg:text-[5rem]/25">{heading}</h1>
+      <div class="flex flex-col items-center gap-6 pt-30 pb-35 text-center md:py-24 lg:gap-8 lg:py-40">
+        <h1 class="text-[2.5rem]/12.5 lg:text-[5rem]/25">{heading}</h1>
         {eyebrow && (
-          <p class="bg-theme-light text-text-default rounded-control px-5 py-1.75 text-base font-semibold lg:text-xl/7">
+          <p class="bg-theme-light text-text-default rounded-control px-3 py-1.5 text-sm font-semibold md:px-5 md:py-1.75 md:text-base lg:text-xl/7">
             {eyebrow}
           </p>
         )}
       </div>
       {text && (
-        <div class="border-t border-white/15 py-8">
+        <div class="border-text-inverse/15 pb-10 md:border-t md:py-8">
           <p class="max-w-275 text-base font-medium whitespace-pre-line lg:text-xl/7">{text}</p>
         </div>
       )}
