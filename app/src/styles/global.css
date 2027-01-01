@@ -17,6 +17,9 @@
   --color-text-inverse: #ffffff; /* text on dark or primary backgrounds */
   --color-border-dark-15: rgb(34 34 34 / 15%);
 
+  --radius-control: 0.5rem; /* small things: buttons, labels */
+  --radius-card: 1rem; /* large things: photos, cards */
+
   /* Every transition-* class uses these unless it sets duration-* or ease-* itself. */
   --default-transition-duration: 300ms;
   --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1); /* ease-out */

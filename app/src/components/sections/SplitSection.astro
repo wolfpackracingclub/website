@@ -22,7 +22,7 @@ const hasOnePhoto = items.filter(({ _type }) => _type === "photo").length === 1;
           image={item}
           sizes="(min-width: 90rem) 596px, (min-width: 48rem) 50vw, 100vw"
           class:list={[
-            "aspect-5/4 w-full rounded-4xl object-cover",
+            "aspect-5/4 w-full rounded-card object-cover",
             // A single photo goes above the text on phones, whichever side it's on.
             hasOnePhoto && "max-md:order-first",
           ]}
