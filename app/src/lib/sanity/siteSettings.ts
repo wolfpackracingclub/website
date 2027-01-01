@@ -12,7 +12,7 @@ async function fetchSiteSettings(): Promise<SiteSettings> {
   return settings;
 }
 
-// Logo, nav and (later) footer, banner and season. A build fetches them once and
+// Logo, nav, banners, footer and (later) season. A build fetches them once and
 // every page shares the result; `npm run dev` fetches fresh so edits show up.
 export function getSiteSettings(): Promise<SiteSettings> {
   if (import.meta.env.DEV) return fetchSiteSettings();

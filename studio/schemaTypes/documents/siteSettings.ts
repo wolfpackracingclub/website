@@ -34,7 +34,7 @@ export const siteSettings = defineType({
   title: "Site settings",
   type: "document",
   icon: CogIcon,
-  groups: [{ name: "header", default: true }, { name: "banners" }],
+  groups: [{ name: "header", default: true }, { name: "banners" }, { name: "footer" }],
   fields: [
     defineField({
       name: "logo",
@@ -89,6 +89,33 @@ export const siteSettings = defineType({
         "Announcements across the top of every page. Only one shows at a time: if several are active, the highest in this list wins. Drag to reorder.",
       of: [defineArrayMember({ type: "banner" })],
       validation: (rule) => rule.custom(everyBannerShows).warning(),
+    }),
+    defineField({
+      name: "footer",
+      type: "object",
+      group: "footer",
+      options: { collapsible: false },
+      fields: [
+        defineField({
+          name: "logo",
+          type: "photo",
+          description:
+            "Optional. A white or light logo with a transparent background, because the footer is navy. At least 400px wide. Without one, the club name is shown.",
+        }),
+        defineField({
+          name: "linkGroups",
+          type: "array",
+          description: "Up to three columns of links. Drag to reorder.",
+          of: [defineArrayMember({ type: "linkGroup" })],
+          validation: (rule) => rule.max(3),
+        }),
+        defineField({
+          name: "email",
+          type: "string",
+          description: "Optional. The club's contact address, shown along the bottom.",
+          validation: (rule) => rule.email(),
+        }),
+      ],
     }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
