@@ -1,0 +1,28 @@
+---
+import type { TextBlock } from "./TextBlock.astro";
+
+interface Props {
+  /** Paragraphs with bold words and links, queried with the RICH_TEXT fragment. */
+  text: NonNullable<TextBlock["description"]>;
+  class?: string;
+}
+const { text, class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-col gap-4", className]}>
+  {text.map(({ children, markDefs }) => (
+    <p>
+      {children?.map(({ text, marks }) => {
+        const href = markDefs?.find(({ _key }) => marks?.includes(_key))?.href;
+        const Weight = marks?.includes("strong") ? "strong" : Fragment;
+        return href ? (
+          <a href={href} class="underline hover:no-underline">
+            <Weight set:text={text} />
+          </a>
+        ) : (
+          <Weight set:text={text} />
+        );
+      })}
+    </p>
+  ))}
+</div>
