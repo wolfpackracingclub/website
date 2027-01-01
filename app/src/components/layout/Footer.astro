@@ -1,0 +1,50 @@
+---
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import { getSiteSettings } from "@/lib/sanity/siteSettings";
+
+const { logoText, footer } = await getSiteSettings();
+// A photo removed in Studio can leave its crop behind, so check for the image itself.
+const logo = footer?.logo?.asset ? footer.logo : null;
+
+// The padding makes links easier to tap.
+const linkClass =
+  "text-text-inverse/70 hover:text-text-inverse inline-block py-1.75 text-sm/5 font-medium underline-offset-4 transition-colors hover:underline";
+---
+
+{footer && (
+  <footer class="bg-blue-800 text-text-inverse">
+    <Container>
+      <div class="grid grid-cols-2 gap-8 pt-12 pb-8.5 md:grid-cols-4 md:pt-18">
+        {logo ? (
+          <SanityImage image={logo} width={200} class="-mt-1 w-full max-w-50" />
+        ) : (
+          <p class="font-heading text-xl font-bold uppercase">{logoText}</p>
+        )}
+        {footer.linkGroups?.map(({ _key, heading, links }) => (
+          <nav aria-labelledby={`footer-${_key}`} class="flex flex-col gap-1">
+            <p id={`footer-${_key}`} class="font-bold">
+              {heading}
+            </p>
+            <ul>
+              {links.map(({ label, href }) => (
+                <li>
+                  <a href={href} class={linkClass}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      {footer.email && (
+        <div class="border-text-inverse/15 border-t pt-4 pb-6">
+          <a href={`mailto:${footer.email}`} class={linkClass}>
+            {footer.email}
+          </a>
+        </div>
+      )}
+    </Container>
+  </footer>
+)}

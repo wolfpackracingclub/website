@@ -40,6 +40,11 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
       end,
       text[]${RICH_TEXT},
       mobileText[]${RICH_TEXT}
+    },
+    footer{
+      logo{ ${PHOTO} },
+      linkGroups[]{ _key, heading, links[]{ _key, label, ${HREF} } },
+      email
     }
   }
 `);

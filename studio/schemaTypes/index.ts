@@ -6,6 +6,7 @@ import { bannerText } from "./objects/bannerText";
 import { button } from "./objects/button";
 import { countdown } from "./objects/countdown";
 import { link } from "./objects/link";
+import { linkGroup } from "./objects/linkGroup";
 import { photo } from "./objects/photo";
 import { photoCard } from "./objects/photoCard";
 import { richText } from "./objects/richText";
@@ -22,6 +23,7 @@ export const schemaTypes = [
   siteSettings,
   callout,
   link,
+  linkGroup,
   button,
   seo,
   photo,
