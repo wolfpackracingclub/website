@@ -85,9 +85,10 @@ const arrows = [
 
     for (const arrow of arrows) {
       arrow.addEventListener("click", () => {
-        // Most of a screen, so the last visible card stays in view.
-        const distance = Number(arrow.dataset.direction) * scroller.clientWidth * 0.75;
-        scroller.scrollBy({ left: distance });
+        // One card: from the start of the first to the start of the second, so it includes the gap.
+        const [first, second] = scroller.querySelectorAll("li");
+        const step = second.offsetLeft - first.offsetLeft;
+        scroller.scrollBy({ left: Number(arrow.dataset.direction) * step });
       });
     }
     scroller.addEventListener("scroll", update, { passive: true });
