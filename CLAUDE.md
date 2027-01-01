@@ -35,12 +35,13 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 
 ## Studio (`studio/schemaTypes/`)
 
-- `documents/`: `page`, `siteSettings` (a singleton).
+- `documents/`: `page`, `callout`, `siteSettings` (a singleton).
 - `sections/`: one file per section type; the same name as its component (`hero.ts` ↔ `Hero.astro`, `faqList.ts` ↔ `FaqList.astro`). Planned types include `embed` (generic, for Zeffy and other iframes), `schedule` and `rates`.
 - `objects/`: reusable fields (`seo`, `link`, `textLink`, `richText`, `textBlock`, `button`, `photo`, `photoCard`, `banner`…). Helpers shared by schemas go in `studio/lib/`.
 - A new section is always built as a pair: schema + component in the same change, wired into `page.sections` and the `_type` → component map in `[...slug].astro`, then `npm run typegen` (in `studio/`) re-run. Queries use `defineQuery` from `groq` with unique names (`*_QUERY`); `sanityClient.fetch` is then typed automatically.
 - `splitSection` holds exactly two items side by side: a `textBlock` (heading, description, checklist, buttons) or a `photo`. To allow something new in it (e.g. `embed`), add the type to its `items` and to `SplitSection.astro`; don't make another two-column section.
 - `cardCarousel` is a sideways-scrolling row of at least three `photoCard`s (text on a photo, no tint). The card shape (3:4) is set in `PhotoCard.astro` and in `studio/lib/cardPhoto.ts`, which drives the crop preview and the photo warning; change both together.
+- `calloutSection` shows a `callout` document (heading, one-line description, button) in a box. Callouts are shared: editing one changes every page that shows it, and a page that needs other words gets its own callout.
 - Section backgrounds alternate white and grey by position (`nth-of-type-[odd]:bg-theme-light` on the `<section>`), never by an editor field. It counts `<section>` elements only, because a component's `<script>` ends up between them; `odd:` would count that too.
 - Every page has exactly one `<h1>`: the `hero` heading, or the page title in `PageHeader` when there is no hero (automatic; editors can only add the page's optional `headerPhoto` behind it). A page can have one hero and it must be the first section. Other sections start at `<h2>`.
 - Schemas use `defineType`/`defineField`/`defineArrayMember`, an icon from `@sanity/icons/<Name>` (subpath import), and omit `title` when it just repeats `name`.
