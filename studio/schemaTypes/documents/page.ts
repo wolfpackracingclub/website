@@ -32,6 +32,7 @@ export const page = defineType({
         defineArrayMember({ type: "hero" }),
         defineArrayMember({ type: "splitSection" }),
         defineArrayMember({ type: "cardCarousel" }),
+        defineArrayMember({ type: "calloutSection" }),
       ],
       validation: (rule) =>
         rule.custom((sections: { _type: string; _key: string }[] | undefined) => {

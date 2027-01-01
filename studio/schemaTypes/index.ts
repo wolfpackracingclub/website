@@ -1,3 +1,4 @@
+import { callout } from "./documents/callout";
 import { page } from "./documents/page";
 import { siteSettings } from "./documents/siteSettings";
 import { banner } from "./objects/banner";
@@ -11,6 +12,7 @@ import { richText } from "./objects/richText";
 import { seo } from "./objects/seo";
 import { textBlock } from "./objects/textBlock";
 import { textLink } from "./objects/textLink";
+import { calloutSection } from "./sections/calloutSection";
 import { cardCarousel } from "./sections/cardCarousel";
 import { hero } from "./sections/hero";
 import { splitSection } from "./sections/splitSection";
@@ -18,6 +20,7 @@ import { splitSection } from "./sections/splitSection";
 export const schemaTypes = [
   page,
   siteSettings,
+  callout,
   link,
   button,
   seo,
@@ -32,4 +35,5 @@ export const schemaTypes = [
   hero,
   splitSection,
   cardCarousel,
+  calloutSection,
 ];

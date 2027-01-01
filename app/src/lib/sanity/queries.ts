@@ -77,6 +77,9 @@ export const PAGES_QUERY = defineQuery(`
         heading,
         description[]${RICH_TEXT},
         cards[]{ _key, title, subtitle, description, photo{ ${PHOTO} } }
+      },
+      _type == "calloutSection" => {
+        callout->{ heading, description, button{ label, variant, ${HREF} } }
       }
     }
   }
