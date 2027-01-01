@@ -1,5 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
+import PageHeader from "@/components/layout/PageHeader.astro";
+import Hero from "@/components/sections/Hero.astro";
 import Layout from "@/layouts/Layout.astro";
 import { sanityClient } from "@/lib/sanity/client";
 import { HOME_SLUG, PAGES_QUERY } from "@/lib/sanity/queries";
@@ -15,8 +17,23 @@ export async function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props;
+
+// Sanity section type → component.
+const components = { hero: Hero };
+
+// The hero has the page's <h1>; every other page gets one from its title.
+const hasHero = page.sections?.some(({ _type }) => _type === "hero");
 ---
 
 <Layout title={page.seo?.title ?? page.title} description={page.seo?.description}>
-  <h1>{page.title}</h1>
+  {!hasHero && <PageHeader title={page.title} photo={page.headerPhoto} />}
+  {page.sections?.map((section) => {
+    const Section = components[section._type];
+    // Content can use a section type before the code for it is merged. Skip it, don't fail the build.
+    if (!Section) {
+      console.warn(`Skipped unknown section "${section._type}" on page "${page.slug}".`);
+      return null;
+    }
+    return <Section section={section} />;
+  })}
 </Layout>

@@ -1,5 +1,4 @@
 ---
-import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
 import XIcon from "@/assets/icons/x.svg";
 import MenuIcon from "@/assets/icons/menu.svg";
 import Button from "@/components/ui/Button.astro";
@@ -26,7 +25,8 @@ const { logo, logoText, header } = await getSiteSettings();
         loading="eager"
         class="size-7.5 rounded-sm"
       />
-      <span class="text-xl font-bold uppercase">{logoText}</span>
+      {/* Josefin Sans sits high in its line; the padding centres it on the logo. */}
+      <span class="font-heading pt-1 text-xl font-bold uppercase">{logoText}</span>
     </a>
 
     <button
@@ -85,7 +85,6 @@ const { logo, logoText, header } = await getSiteSettings();
             href={header.cta.href}
             variant={header.cta.variant}
             size="small"
-            icon={ArrowUpRightIcon}
             class="max-md:mb-6 md:col-start-3 md:justify-self-end"
           >
             {header.cta.label}

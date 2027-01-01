@@ -8,6 +8,7 @@ import { link } from "./objects/link";
 import { photo } from "./objects/photo";
 import { seo } from "./objects/seo";
 import { textLink } from "./objects/textLink";
+import { hero } from "./sections/hero";
 
 export const schemaTypes = [
   page,
@@ -20,4 +21,5 @@ export const schemaTypes = [
   bannerText,
   countdown,
   textLink,
+  hero,
 ];

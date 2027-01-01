@@ -6,9 +6,12 @@ import { urlFor } from "@/lib/sanity/image";
 interface Props {
   /** A `photo` field queried with the PHOTO fragment from queries.ts. */
   image: SanityImageSource & {
+    crop?: { left: number; right: number; top: number; bottom: number } | null;
+    hotspot?: { x: number; y: number } | null;
     alt: string | null;
     filename?: string | null;
     aspectRatio?: number | null;
+    width?: number | null;
   };
   /**
    * The largest size it is shown at, in CSS pixels. Give one and the other follows
@@ -17,11 +20,18 @@ interface Props {
    */
   width?: number;
   height?: number;
+  /**
+   * For photos that fill a space that changes with the screen, instead of width and
+   * height: how wide it is drawn, as in the HTML `sizes` attribute ("100vw"). The
+   * browser picks the smallest file that fits. With `object-cover` in `class`, the
+   * hotspot stays in view.
+   */
+  sizes?: string;
   class?: string;
   /** "eager" for images at the top of the page (logo, hero); otherwise lazy. */
   loading?: "eager" | "lazy";
 }
-const { image, class: className, loading = "lazy" } = Astro.props;
+const { image, sizes, class: className, loading = "lazy" } = Astro.props;
 
 // Studio blocks publishing a photo without alt text; this catches anything that slips past.
 if (!image.alt) {
@@ -30,10 +40,29 @@ if (!image.alt) {
   );
 }
 
+const MAX_WIDTH = 2000;
 const ratio = image.aspectRatio ?? 1;
 let width: number;
 let height: number;
-if (Astro.props.width !== undefined && Astro.props.height !== undefined) {
+let widths: number[] | undefined;
+let objectPosition: string | undefined;
+if (sizes) {
+  // What's left of the photo after the crop set in Studio, as fractions of it.
+  const { left, right, top, bottom } = image.crop ?? { left: 0, right: 0, top: 0, bottom: 0 };
+  const croppedWidth = 1 - left - right;
+  const croppedHeight = 1 - top - bottom;
+
+  width = Math.min(MAX_WIDTH, Math.floor((image.width ?? MAX_WIDTH) * croppedWidth));
+  height = Math.round((width * croppedHeight) / (ratio * croppedWidth));
+  widths = [...[640, 960, 1280, 1600].filter((size) => size < width), width];
+
+  // The hotspot is measured on the whole photo, so move it onto the cropped one.
+  if (image.hotspot) {
+    const x = (image.hotspot.x - left) / croppedWidth;
+    const y = (image.hotspot.y - top) / croppedHeight;
+    objectPosition = `object-position: ${Math.round(x * 100)}% ${Math.round(y * 100)}%`;
+  }
+} else if (Astro.props.width !== undefined && Astro.props.height !== undefined) {
   width = Astro.props.width;
   height = Astro.props.height;
 } else if (Astro.props.width !== undefined) {
@@ -43,15 +72,18 @@ if (Astro.props.width !== undefined && Astro.props.height !== undefined) {
   height = Astro.props.height;
   width = Math.round(height * ratio);
 } else {
-  throw new Error("SanityImage needs a width, a height or both.");
+  throw new Error("SanityImage needs a width, a height, both, or sizes.");
 }
 
-// The build downloads this URL (at 2x for sharp screens) and serves a WebP from
-// our own host, so visitors never load cdn.sanity.io.
-const src = urlFor(image)
-  .width(width * 2)
-  .height(height * 2)
-  .url();
+// The build downloads this URL (at 2x for sharp screens, unless `widths` covers them)
+// and serves a WebP from our own host, so visitors never load cdn.sanity.io.
+const url = urlFor(image);
+const src = sizes
+  ? url.width(width).fit("max").url()
+  : url
+      .width(width * 2)
+      .height(height * 2)
+      .url();
 ---
 
 <Image
@@ -59,7 +91,7 @@ const src = urlFor(image)
   alt={image.alt}
   width={width}
   height={height}
-  densities={[1, 2]}
+  {...(sizes ? { widths, sizes, style: objectPosition, quality: 60 } : { densities: [1, 2] })}
   loading={loading}
   class={className}
 />

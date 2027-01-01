@@ -1,7 +1,6 @@
-import { defineField, defineType } from "sanity";
+import { defineArrayMember, defineField, defineType } from "sanity";
 import { DocumentIcon } from "@sanity/icons/Document";
 
-// Sections come later.
 export const page = defineType({
   name: "page",
   type: "document",
@@ -15,6 +14,31 @@ export const page = defineType({
         'The page\'s web address, e.g. "practices" → /practices/. Use "home" for the home page. After the page is live, changing this needs a redirect, so ask a developer first.',
       options: { source: "title" },
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "headerPhoto",
+      type: "photo",
+      description:
+        "Optional. A wide photo, ideally 2000px across, shown behind the page title under a navy tint. Without one, the background is plain navy.",
+      // A hero has its own photo and replaces the page title.
+      hidden: ({ document }) =>
+        (document?.sections as { _type: string }[] | undefined)?.[0]?._type === "hero",
+    }),
+    defineField({
+      name: "sections",
+      type: "array",
+      description: "The page's content, from top to bottom. Drag to reorder.",
+      of: [defineArrayMember({ type: "hero" })],
+      validation: (rule) =>
+        rule.custom((sections: { _type: string; _key: string }[] | undefined) => {
+          const misplaced = sections?.slice(1).find(({ _type }) => _type === "hero");
+          return misplaced
+            ? {
+                message: "A page can only have one hero, and it must be the first section.",
+                path: [{ _key: misplaced._key }],
+              }
+            : true;
+        }),
     }),
     defineField({ name: "seo", type: "seo", validation: (rule) => rule.required() }),
   ],

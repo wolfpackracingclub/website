@@ -1,0 +1,41 @@
+---
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import type { PAGES_QUERY_RESULT } from "@/lib/sanity/types";
+
+type Section = NonNullable<PAGES_QUERY_RESULT[number]["sections"]>[number];
+
+interface Props {
+  section: Extract<Section, { _type: "hero" }>;
+}
+// The section can also have `buttons`; the current design doesn't show them.
+const { eyebrow, heading, photo, text } = Astro.props.section;
+---
+
+<section class="bg-blue-800 text-text-inverse relative isolate">
+  {/* On phones the photo is cropped to fill the height, so it's drawn wider than the screen. */}
+  <SanityImage
+    image={photo}
+    sizes="(min-width: 64rem) 100vw, 200vw"
+    loading="eager"
+    class="absolute inset-0 -z-10 size-full object-cover"
+  />
+  {/* The navy tint keeps the text readable over any photo. */}
+  <div class="bg-blue-800/80">
+    <Container>
+      <div class="flex flex-col items-center gap-6 py-24 text-center lg:gap-8 lg:py-40">
+        <h1 class="text-[2.5rem]/12 lg:text-[5rem]/25">{heading}</h1>
+        {eyebrow && (
+          <p class="bg-theme-light text-text-default rounded-sm px-5 py-1.75 text-base font-semibold lg:text-xl/7">
+            {eyebrow}
+          </p>
+        )}
+      </div>
+      {text && (
+        <div class="border-t border-white/15 py-8">
+          <p class="max-w-275 text-base font-medium whitespace-pre-line lg:text-xl/7">{text}</p>
+        </div>
+      )}
+    </Container>
+  </div>
+</section>
