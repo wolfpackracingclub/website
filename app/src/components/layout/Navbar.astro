@@ -2,6 +2,7 @@
 import XIcon from "@/assets/icons/x.svg";
 import MenuIcon from "@/assets/icons/menu.svg";
 import Button from "@/components/ui/Button.astro";
+import Link from "@/components/ui/Link.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { getSiteSettings } from "@/lib/sanity/siteSettings";
 
@@ -69,13 +70,13 @@ const { logo, logoText, header } = await getSiteSettings();
         >
           {header?.navLinks?.map((link) => (
             <li>
-              <a
+              <Link
                 href={link.href}
                 aria-current={Astro.url.pathname === link.href ? "page" : undefined}
                 class="block py-3 underline-offset-4 hover:underline aria-[current=page]:underline md:py-0"
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

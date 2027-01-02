@@ -110,6 +110,12 @@ export const PAGES_QUERY = defineQuery(`
         description[]${RICH_TEXT},
         races[]{ _key, name, date, location }
       },
+      _type == "weeklySchedule" => {
+        heading,
+        periods[]->{
+          _id, name, description, sessions[]{ _key, day, time, activity, place, mapUrl, note }
+        }
+      },
       _type == "calloutSection" => {
         callout->{ heading, description, button{ label, variant, ${HREF} } }
       }

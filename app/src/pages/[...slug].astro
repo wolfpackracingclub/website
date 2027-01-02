@@ -12,6 +12,7 @@ import SeasonCarousel from "@/components/sections/SeasonCarousel.astro";
 import SplitSection from "@/components/sections/SplitSection.astro";
 import StatList from "@/components/sections/StatList.astro";
 import TextSection from "@/components/sections/TextSection.astro";
+import WeeklySchedule from "@/components/sections/WeeklySchedule.astro";
 import Layout from "@/layouts/Layout.astro";
 import { sanityClient } from "@/lib/sanity/client";
 import { HOME_SLUG, PAGES_QUERY } from "@/lib/sanity/queries";
@@ -39,6 +40,7 @@ const components = {
   textCards: TextCards,
   seasonCarousel: SeasonCarousel,
   raceList: RaceList,
+  weeklySchedule: WeeklySchedule,
   calloutSection: CalloutSection,
 };
 

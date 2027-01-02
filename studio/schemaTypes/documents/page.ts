@@ -44,6 +44,7 @@ export const page = defineType({
         defineArrayMember({ type: "textCards" }),
         defineArrayMember({ type: "seasonCarousel" }),
         defineArrayMember({ type: "raceList" }),
+        defineArrayMember({ type: "weeklySchedule" }),
         defineArrayMember({ type: "calloutSection" }),
       ],
       validation: (rule) =>
