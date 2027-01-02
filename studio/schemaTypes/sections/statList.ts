@@ -12,7 +12,7 @@ export const statList = defineType({
       type: "array",
       description: "Two or three. Drag to reorder.",
       of: [defineArrayMember({ type: "stat" })],
-      validation: (rule) => rule.required().min(2).max(5),
+      validation: (rule) => rule.required().min(2).max(3),
     }),
   ],
   preview: {
