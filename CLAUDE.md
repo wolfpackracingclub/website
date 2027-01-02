@@ -35,9 +35,9 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 
 ## Studio (`studio/schemaTypes/`)
 
-- `documents/`: `page`, `callout`, `season`, `siteSettings` (a singleton).
-- `sections/`: one file per section type; the same name as its component (`hero.ts` ↔ `Hero.astro`, `faqList.ts` ↔ `FaqList.astro`). Planned types include `embed` (generic, for Zeffy and other iframes), `schedule` and `rates`.
-- `objects/`: reusable fields (`seo`, `link`, `linkGroup`, `textLink`, `richText`, `textBlock`, `button`, `photo`, `photoCard`, `captionedPhoto`, `textCard`, `stat`, `race`, `banner`…). Helpers shared by schemas go in `studio/lib/`.
+- `documents/`: `page`, `callout`, `season`, `trainingPeriod`, `siteSettings` (a singleton).
+- `sections/`: one file per section type; the same name as its component (`hero.ts` ↔ `Hero.astro`, `faqList.ts` ↔ `FaqList.astro`). Planned types include `embed` (generic, for Zeffy and other iframes) and `rates`.
+- `objects/`: reusable fields (`seo`, `link`, `linkGroup`, `textLink`, `richText`, `textBlock`, `button`, `photo`, `photoCard`, `captionedPhoto`, `textCard`, `stat`, `race`, `trainingSession`, `banner`…). Helpers shared by schemas go in `studio/lib/`.
 - A new section is always built as a pair: schema + component in the same change, wired into `page.sections` and the `_type` → component map in `[...slug].astro`, then `npm run typegen` (in `studio/`) re-run. Queries use `defineQuery` from `groq` with unique names (`*_QUERY`); `sanityClient.fetch` is then typed automatically.
 - `splitSection` holds exactly two items side by side: a `textBlock` (heading, description, checklist, buttons) or a `photo`. To allow something new in it (e.g. `embed`), add the type to its `items` and to `SplitSection.astro`; don't make another two-column section.
 - `textSection` is the same text on its own, across the page. It shares `textBlockFields` with `textBlock`, so a change there applies to both.
@@ -47,6 +47,7 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 - `textCards` is two or more `textCard`s (title, description) in boxes. Three in a row on large screens, a sideways-scrolling row on smaller ones.
 - `seasonCarousel` shows every `season` document, newest first, so a new season appears without editing the page. A season's `years` must match its photo tag in the Media tab ("2024-25"); the planned gallery page will use it to find the photos.
 - `raceList` is one line per race (date, name, location). The date is plain text, so "2027 date TBA" works, and editors set the order.
+- `weeklySchedule` shows two or three `trainingPeriod` documents (Winter, Water), one at a time, with the first open. Practice times live only in those documents, so other pages can show them too. A practice's optional `note` is for exceptions such as "Every other week". The tabs are radio inputs, so there is no JavaScript. From `xl` it is a seven-day calendar; below that, a list of the days with practice.
 - Every sideways-scrolling row uses `ui/Carousel.astro` (scrolling, snapping and arrows). Cards stop in the centre of the screen, except the first and last, which line up with the page edges. It also sets the card width on phones. Don't write another.
 - `calloutSection` shows a `callout` document (heading, one-line description, button) in a box. Callouts are shared: editing one changes every page that shows it, and a page that needs other words gets its own callout.
 - Section backgrounds alternate white and grey by position (`nth-of-type-[odd]:bg-theme-light` on the `<section>`), never by an editor field. `ui/Section.astro` sets this and the top and bottom spacing; every section uses it except `hero` and `statList`, which have their own backgrounds. It counts `<section>` elements only, because a component's `<script>` ends up between them; `odd:` would count that too.
@@ -110,4 +111,5 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 ## URLs
 
 - Internal links are plain `<a href>` with a trailing slash: `/leadership/`.
+- Any link whose address comes from Sanity uses `ui/Link.astro` (`Button` already does). It opens other websites in a new tab and tells screen readers so; our own pages and email links open as normal.
 - `trailingSlash: "always"`; canonical host `https://www.wolfpackracingclub.org`.

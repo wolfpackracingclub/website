@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+// A plain link that opens in a new tab when it goes to another website.
+interface Props extends HTMLAttributes<"a"> {
+  href: string | null;
+}
+const { href } = Astro.props;
+
+const url = href ? new URL(href, Astro.site) : null;
+// `mailto:` links aren't websites, so they're left alone.
+const isExternal = !!url?.protocol.startsWith("http") && url.origin !== Astro.site?.origin;
+---
+
+<a {...Astro.props} target={isExternal ? "_blank" : undefined}>
+  <slot />
+  {isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+</a>

@@ -1,4 +1,5 @@
 ---
+import Link from "./Link.astro";
 import type { RichText } from "@/lib/sanity/sections";
 
 interface Props {
@@ -15,9 +16,9 @@ const { text, class: className } = Astro.props;
         const href = markDefs?.find(({ _key }) => marks?.includes(_key))?.href;
         const Weight = marks?.includes("strong") ? "strong" : Fragment;
         return href ? (
-          <a href={href} class="underline hover:no-underline">
+          <Link href={href} class="underline hover:no-underline">
             <Weight set:text={text} />
-          </a>
+          </Link>
         ) : (
           <Weight set:text={text} />
         );

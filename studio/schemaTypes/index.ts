@@ -2,6 +2,7 @@ import { callout } from "./documents/callout";
 import { page } from "./documents/page";
 import { season } from "./documents/season";
 import { siteSettings } from "./documents/siteSettings";
+import { trainingPeriod } from "./documents/trainingPeriod";
 import { banner } from "./objects/banner";
 import { bannerText } from "./objects/bannerText";
 import { button } from "./objects/button";
@@ -18,6 +19,7 @@ import { stat } from "./objects/stat";
 import { textBlock } from "./objects/textBlock";
 import { textCard } from "./objects/textCard";
 import { textLink } from "./objects/textLink";
+import { trainingSession } from "./objects/trainingSession";
 import { calloutSection } from "./sections/calloutSection";
 import { captionedPhotos } from "./sections/captionedPhotos";
 import { cardCarousel } from "./sections/cardCarousel";
@@ -28,12 +30,14 @@ import { seasonCarousel } from "./sections/seasonCarousel";
 import { splitSection } from "./sections/splitSection";
 import { statList } from "./sections/statList";
 import { textSection } from "./sections/textSection";
+import { weeklySchedule } from "./sections/weeklySchedule";
 
 export const schemaTypes = [
   page,
   siteSettings,
   callout,
   season,
+  trainingPeriod,
   link,
   linkGroup,
   button,
@@ -50,6 +54,7 @@ export const schemaTypes = [
   textBlock,
   stat,
   race,
+  trainingSession,
   hero,
   splitSection,
   textSection,
@@ -59,5 +64,6 @@ export const schemaTypes = [
   textCards,
   seasonCarousel,
   raceList,
+  weeklySchedule,
   calloutSection,
 ];

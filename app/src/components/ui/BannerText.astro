@@ -1,5 +1,6 @@
 ---
 import ClockIcon from "@/assets/icons/clock.svg";
+import Link from "./Link.astro";
 import type { SITE_SETTINGS_QUERY_RESULT } from "@/lib/sanity/types";
 
 type Banner = NonNullable<NonNullable<SITE_SETTINGS_QUERY_RESULT>["banners"]>[number];
@@ -28,7 +29,9 @@ const pieces = text.flatMap(({ children, markDefs }) =>
         <time data-countdown datetime={date} class="tabular-nums" />
       </span>
     ) : href ? (
-      <a href={href} class="underline hover:no-underline" set:text={text} />
+      <Link href={href} class="underline hover:no-underline">
+        {text}
+      </Link>
     ) : (
       <Fragment set:text={text} />
     ),

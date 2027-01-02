@@ -1,5 +1,6 @@
 ---
 import Container from "@/components/ui/Container.astro";
+import Link from "@/components/ui/Link.astro";
 import SanityImage from "@/components/ui/SanityImage.astro";
 import { getSiteSettings } from "@/lib/sanity/siteSettings";
 
@@ -29,9 +30,9 @@ const linkClass =
             <ul>
               {links.map(({ label, href }) => (
                 <li>
-                  <a href={href} class={linkClass}>
+                  <Link href={href} class={linkClass}>
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

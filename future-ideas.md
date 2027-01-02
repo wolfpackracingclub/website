@@ -15,6 +15,14 @@ Add-ons we might want later. Nothing here is being built yet.
 
 - **Minimum width for hero photos:** check the width of the main hero's `photo` and the page's `headerPhoto` in Studio. Under 1600px is an error that blocks publishing; 1600 to 1999px is only a warning, because 1920px photos are common and look fine. Measure the width left after cropping; the full size is in the photo's reference (`image-…-1100x733-webp`), so nothing needs fetching. Don't put it on the `photo` type itself, or it would reject the logo and other small images. Replace the Home photo (1100px) first, or Home can't be published.
 
+## Practice schedule
+
+- **Upcoming practices from TeamSnap:** a list of the next few real practices under `weeklySchedule`, so visitors can see whether an every-other-week practice is on this week. The weekly view stays as the normal week.
+  - **How:** a small Cloudflare function reads the team's TeamSnap calendar link (Schedule → Settings → Sync Calendar / Export) about once an hour and returns only each practice's name, date, time and place. No rebuilds. If TeamSnap is down, hide the list.
+  - **Keep the link secret:** store it in Cloudflare, never in the code or Sanity, because the calendar may include private notes.
+  - **Check first:** what the calendar link includes and how quickly changes show up in it. The list also needs a design; it isn't in the Figma.
+  - **Not a Google Calendar embed:** changes can take up to 24 hours to show, and it reveals the Google account name.
+
 ## Season pages
 
 - **A page per season at `/seasons/2024-25/`:** every photo from that season. One template, `app/src/pages/seasons/[years].astro`, makes a page for each `season` in Sanity, so adding a season adds its page. `CLAUDE.md` needs an exception for that file.
