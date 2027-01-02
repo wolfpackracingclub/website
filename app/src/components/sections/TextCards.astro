@@ -15,7 +15,7 @@ const headingId = `cards-${_key}`;
     <h2 id={headingId}>{heading}</h2>
   </Container>
 
-  {/* Scrolls sideways until three fit side by side. */}
+  {/* Phones and tablets: scrolls sideways. From lg: a three-column grid, no scrolling. */}
   <Carousel headingId={headingId} class="lg:grid lg:w-full lg:grid-cols-3">
     {cards.map(({ title, description }) => (
       <li
