@@ -19,7 +19,7 @@ const headingId = `seasons-${_key}`;
   {/* The arrows sit halfway down the photos (405px tall), not the whole cards. */}
   <Carousel headingId={headingId} arrowTop="top-50">
     {seasons.map((season) => (
-      <li class="w-[min(78vw,--spacing(72.5))] snap-start md:w-95">
+      <li class="w-[min(78vw,--spacing(72.5))] md:w-95">
         <SeasonCard season={season} />
       </li>
     ))}
