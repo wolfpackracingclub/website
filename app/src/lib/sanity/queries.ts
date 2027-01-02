@@ -62,6 +62,7 @@ export const PAGES_QUERY = defineQuery(`
     title,
     "slug": slug.current,
     headerPhoto{ ${PHOTO} },
+    intro[]${RICH_TEXT},
     seo{ title, description },
     sections[]{
       _key,
@@ -89,6 +90,16 @@ export const PAGES_QUERY = defineQuery(`
         heading,
         description[]${RICH_TEXT},
         cards[]{ _key, title, subtitle, description, photo{ ${PHOTO} } }
+      },
+      _type == "textCards" => {
+        heading,
+        cards[]{ _key, title, description }
+      },
+      _type == "seasonCarousel" => {
+        heading,
+        "seasons": *[_type == "season"] | order(years desc){
+          _id, title, years, description, photo{ ${PHOTO} }
+        }
       },
       _type == "calloutSection" => {
         callout->{ heading, description, button{ label, variant, ${HREF} } }

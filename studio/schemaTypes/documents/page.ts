@@ -25,6 +25,12 @@ export const page = defineType({
         (document?.sections as { _type: string }[] | undefined)?.[0]?._type === "hero",
     }),
     defineField({
+      name: "intro",
+      type: "richText",
+      description:
+        "Optional. A sentence or two about the page, shown right under the page title or hero. Select words to make them bold or link them.",
+    }),
+    defineField({
       name: "sections",
       type: "array",
       description: "The page's content, from top to bottom. Drag to reorder.",
@@ -34,6 +40,8 @@ export const page = defineType({
         defineArrayMember({ type: "textSection" }),
         defineArrayMember({ type: "statList" }),
         defineArrayMember({ type: "cardCarousel" }),
+        defineArrayMember({ type: "textCards" }),
+        defineArrayMember({ type: "seasonCarousel" }),
         defineArrayMember({ type: "calloutSection" }),
       ],
       validation: (rule) =>

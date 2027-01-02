@@ -1,0 +1,86 @@
+---
+import ChevronLeftIcon from "@/assets/icons/chevron-left.svg";
+import ChevronRightIcon from "@/assets/icons/chevron-right.svg";
+
+// A row of cards that scrolls sideways. Give it <li> items with a width and `snap-start`.
+interface Props {
+  /** The id of the heading that names this row, for screen readers. */
+  headingId: string;
+  /** Where the middle of the arrows sits. */
+  arrowTop?: string;
+  /** Classes for the list, e.g. to turn it into a grid on large screens. */
+  class?: string;
+}
+const { headingId, arrowTop = "top-1/2", class: className } = Astro.props;
+
+const arrows = [
+  { direction: -1, label: "Previous cards", icon: ChevronLeftIcon, position: "left-8" },
+  { direction: 1, label: "Next cards", icon: ChevronRightIcon, position: "right-8" },
+];
+---
+
+<div class="relative" data-carousel>
+  {/* Can be focused so the arrow keys scroll it. */}
+  <div
+    role="region"
+    aria-labelledby={headingId}
+    tabindex="0"
+    data-scroller
+    class:list={[
+      "snap-x snap-mandatory scroll-smooth overflow-x-auto [scrollbar-width:none]",
+      // Runs to the edges of the screen, with the first card lined up with Container.
+      "[--edge:--spacing(5)] md:[--edge:--spacing(8)] lg:[--edge:--spacing(16)]",
+      "xl:[--edge:max(--spacing(19),calc((100%-90rem)/2+--spacing(19)))]",
+      "scroll-px-(--edge) px-(--edge)",
+    ]}
+  >
+    <ul class:list={["flex w-max gap-4 md:gap-6", className]}>
+      <slot />
+    </ul>
+  </div>
+
+  {/* Hidden until the script below shows the ones that lead somewhere. Phones swipe instead. */}
+  {arrows.map(({ direction, label, icon: Icon, position }) => (
+    <button
+      type="button"
+      hidden
+      aria-label={label}
+      data-direction={direction}
+      class:list={[
+        "bg-body absolute flex size-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full shadow-lg transition-transform hover:scale-105 max-md:hidden",
+        position,
+        arrowTop,
+      ]}
+    >
+      <Icon aria-hidden="true" class="size-6" />
+    </button>
+  ))}
+</div>
+
+<script>
+  for (const carousel of document.querySelectorAll("[data-carousel]")) {
+    const scroller = carousel.querySelector<HTMLElement>("[data-scroller]")!;
+    const arrows = [...carousel.querySelectorAll<HTMLButtonElement>("[data-direction]")];
+
+    const update = () => {
+      const end = scroller.scrollWidth - scroller.clientWidth;
+      const [previous, next] = arrows;
+      const focusedArrow = arrows.find((arrow) => arrow === document.activeElement);
+      previous.hidden = scroller.scrollLeft <= 1;
+      next.hidden = scroller.scrollLeft >= end - 1;
+      // Keep keyboard users in the carousel when the arrow they pressed disappears.
+      if (focusedArrow?.hidden) scroller.focus({ preventScroll: true });
+    };
+
+    for (const arrow of arrows) {
+      arrow.addEventListener("click", () => {
+        // One card: from the start of the first to the start of the second, so it includes the gap.
+        const [first, second] = scroller.querySelectorAll("li");
+        const step = second.offsetLeft - first.offsetLeft;
+        scroller.scrollBy({ left: Number(arrow.dataset.direction) * step });
+      });
+    }
+    scroller.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(scroller);
+  }
+</script>

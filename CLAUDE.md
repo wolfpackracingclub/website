@@ -35,17 +35,21 @@ Static Astro site (`app/`) with content from Sanity (`studio/`). Plans: `plan.md
 
 ## Studio (`studio/schemaTypes/`)
 
-- `documents/`: `page`, `callout`, `siteSettings` (a singleton).
+- `documents/`: `page`, `callout`, `season`, `siteSettings` (a singleton).
 - `sections/`: one file per section type; the same name as its component (`hero.ts` ↔ `Hero.astro`, `faqList.ts` ↔ `FaqList.astro`). Planned types include `embed` (generic, for Zeffy and other iframes), `schedule` and `rates`.
-- `objects/`: reusable fields (`seo`, `link`, `linkGroup`, `textLink`, `richText`, `textBlock`, `button`, `photo`, `photoCard`, `stat`, `banner`…). Helpers shared by schemas go in `studio/lib/`.
+- `objects/`: reusable fields (`seo`, `link`, `linkGroup`, `textLink`, `richText`, `textBlock`, `button`, `photo`, `photoCard`, `textCard`, `stat`, `banner`…). Helpers shared by schemas go in `studio/lib/`.
 - A new section is always built as a pair: schema + component in the same change, wired into `page.sections` and the `_type` → component map in `[...slug].astro`, then `npm run typegen` (in `studio/`) re-run. Queries use `defineQuery` from `groq` with unique names (`*_QUERY`); `sanityClient.fetch` is then typed automatically.
 - `splitSection` holds exactly two items side by side: a `textBlock` (heading, description, checklist, buttons) or a `photo`. To allow something new in it (e.g. `embed`), add the type to its `items` and to `SplitSection.astro`; don't make another two-column section.
 - `textSection` is the same text on its own, across the page. It shares `textBlockFields` with `textBlock`, so a change there applies to both.
 - `statList` is two or three `stat`s (a large value and a short label) in a full-width box with rounded corners. The box is white or grey by position like any other section; the `<section>` behind it has the opposite colour, so the corners blend into the sections above and below.
 - `cardCarousel` is a sideways-scrolling row of at least three `photoCard`s (text on a photo, no tint). The card shape (3:4) is set in `PhotoCard.astro` and in `studio/lib/cardPhoto.ts`, which drives the crop preview and the photo warning; change both together.
+- `textCards` is two or more `textCard`s (title, description) in boxes. Three in a row on large screens, a sideways-scrolling row on smaller ones.
+- `seasonCarousel` shows every `season` document, newest first, so a new season appears without editing the page. A season's `years` must match its photo tag in the Media tab ("2024-25"); the planned gallery page will use it to find the photos.
+- Every sideways-scrolling row uses `ui/Carousel.astro` (scrolling, snapping and arrows). Don't write another.
 - `calloutSection` shows a `callout` document (heading, one-line description, button) in a box. Callouts are shared: editing one changes every page that shows it, and a page that needs other words gets its own callout.
 - Section backgrounds alternate white and grey by position (`nth-of-type-[odd]:bg-theme-light` on the `<section>`), never by an editor field. It counts `<section>` elements only, because a component's `<script>` ends up between them; `odd:` would count that too.
 - Every page has exactly one `<h1>`: the `hero` heading, or the page title in `PageHeader` when there is no hero (automatic; editors can only add the page's optional `headerPhoto` behind it). A page can have one hero and it must be the first section. Other sections start at `<h2>`.
+- A page's optional `intro` (rich text, no heading) is a field on `page`, not a section. `PageIntro.astro` shows it on grey right under the hero or page header. It is a `<div>`, so it doesn't count when sections alternate colours, and the section after it is always white.
 - Schemas use `defineType`/`defineField`/`defineArrayMember`, an icon from `@sanity/icons/<Name>` (subpath import), and omit `title` when it just repeats `name`.
 - Sanity holds content and the order of sections on a page, never styling. Colours, fonts, spacing and layout stay in code (`@theme` tokens and Tailwind classes). If editors need a choice of look, give them a fixed list (a `variant` such as `"light" | "dark"`), never colour pickers or free-form style fields.
 - Section types are named for their shape, not their content: `textSection`, not `whoAreWe`. The content ("Who are we") is a field value editors type.

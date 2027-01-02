@@ -15,6 +15,13 @@ Add-ons we might want later. Nothing here is being built yet.
 
 - **Minimum width for hero photos:** check the width of the main hero's `photo` and the page's `headerPhoto` in Studio. Under 1600px is an error that blocks publishing; 1600 to 1999px is only a warning, because 1920px photos are common and look fine. Measure the width left after cropping; the full size is in the photo's reference (`image-…-1100x733-webp`), so nothing needs fetching. Don't put it on the `photo` type itself, or it would reject the logo and other small images. Replace the Home photo (1100px) first, or Home can't be published.
 
+## Season pages
+
+- **A page per season at `/seasons/2024-25/`:** every photo from that season. One template, `app/src/pages/seasons/[years].astro`, makes a page for each `season` in Sanity, so adding a season adds its page. `CLAUDE.md` needs an exception for that file.
+  - **Photos:** found by their season tag in the Media tab, which matches the season's `years`. Nobody builds galleries by hand. First split the "2016-19" tag, which covers seasons 1 to 3, and tag the 2019-20 photos.
+  - **Links:** the cards in `seasonCarousel` link to these pages.
+  - **No `/gallery/` page:** the carousel on About already lists the seasons. Redirect `/gallery/` and the old single-photo links to `/about/`; do this at launch even if the season pages aren't built.
+
 ## Embeds
 
 - **Instagram on Home ("In the Wild"):** a split section with text and social links on the left and the club's latest posts on the right. Needs an `embed` type that `splitSection` accepts; the same type would hold the Join form and Zeffy.

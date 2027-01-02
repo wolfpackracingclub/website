@@ -1,9 +1,12 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
+import PageIntro from "@/components/layout/PageIntro.astro";
 import CalloutSection from "@/components/sections/CalloutSection.astro";
 import CardCarousel from "@/components/sections/CardCarousel.astro";
 import Hero from "@/components/sections/Hero.astro";
+import TextCards from "@/components/sections/TextCards.astro";
+import SeasonCarousel from "@/components/sections/SeasonCarousel.astro";
 import SplitSection from "@/components/sections/SplitSection.astro";
 import StatList from "@/components/sections/StatList.astro";
 import TextSection from "@/components/sections/TextSection.astro";
@@ -30,15 +33,19 @@ const components = {
   textSection: TextSection,
   statList: StatList,
   cardCarousel: CardCarousel,
+  textCards: TextCards,
+  seasonCarousel: SeasonCarousel,
   calloutSection: CalloutSection,
 };
 
 // The hero has the page's <h1>; every other page gets one from its title.
 const hasHero = page.sections?.some(({ _type }) => _type === "hero");
+const intro = page.intro?.length ? page.intro : null;
 ---
 
 <Layout title={page.seo?.title ?? page.title} description={page.seo?.description}>
   {!hasHero && <PageHeader title={page.title} photo={page.headerPhoto} />}
+  {!hasHero && intro && <PageIntro text={intro} />}
   {page.sections?.map((section) => {
     // TypeScript can't tell that the component found by _type takes this section.
     const Section = components[section._type] as
@@ -48,6 +55,11 @@ const hasHero = page.sections?.some(({ _type }) => _type === "hero");
       console.warn(`Skipped unknown section "${section._type}" on page "${page.slug}".`);
       return null;
     }
-    return <Section section={section} />;
+    return (
+      <>
+        <Section section={section} />
+        {section._type === "hero" && intro && <PageIntro text={intro} />}
+      </>
+    );
   })}
 </Layout>

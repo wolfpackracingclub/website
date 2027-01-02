@@ -1,0 +1,27 @@
+---
+import SanityImage from "@/components/ui/SanityImage.astro";
+import type { SectionOf } from "@/lib/sanity/sections";
+
+interface Props {
+  season: SectionOf<"seasonCarousel">["seasons"][number];
+}
+const { title, years, description, photo } = Astro.props.season;
+---
+
+<article class="flex flex-col gap-4 md:gap-6">
+  <div class="relative">
+    <SanityImage
+      image={photo}
+      width={380}
+      height={405}
+      class="rounded-card aspect-square w-full object-cover md:aspect-380/405"
+    />
+    <p class="bg-blue-800 text-text-inverse rounded-control absolute top-4 left-4 px-3 py-1 text-sm font-bold">
+      {years}
+    </p>
+  </div>
+  <div class="flex flex-col gap-2 md:gap-3">
+    <h3 class="text-xl font-semibold md:text-3xl">{title}</h3>
+    <p class="text-text-default/70 md:text-lg/7">{description}</p>
+  </div>
+</article>

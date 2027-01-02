@@ -1,5 +1,6 @@
 import { callout } from "./documents/callout";
 import { page } from "./documents/page";
+import { season } from "./documents/season";
 import { siteSettings } from "./documents/siteSettings";
 import { banner } from "./objects/banner";
 import { bannerText } from "./objects/bannerText";
@@ -13,10 +14,13 @@ import { richText } from "./objects/richText";
 import { seo } from "./objects/seo";
 import { stat } from "./objects/stat";
 import { textBlock } from "./objects/textBlock";
+import { textCard } from "./objects/textCard";
 import { textLink } from "./objects/textLink";
 import { calloutSection } from "./sections/calloutSection";
 import { cardCarousel } from "./sections/cardCarousel";
 import { hero } from "./sections/hero";
+import { textCards } from "./sections/textCards";
+import { seasonCarousel } from "./sections/seasonCarousel";
 import { splitSection } from "./sections/splitSection";
 import { statList } from "./sections/statList";
 import { textSection } from "./sections/textSection";
@@ -25,12 +29,14 @@ export const schemaTypes = [
   page,
   siteSettings,
   callout,
+  season,
   link,
   linkGroup,
   button,
   seo,
   photo,
   photoCard,
+  textCard,
   richText,
   banner,
   bannerText,
@@ -43,5 +49,7 @@ export const schemaTypes = [
   textSection,
   statList,
   cardCarousel,
+  textCards,
+  seasonCarousel,
   calloutSection,
 ];
