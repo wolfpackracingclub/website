@@ -3,6 +3,7 @@ import Carousel from "@/components/ui/Carousel.astro";
 import Container from "@/components/ui/Container.astro";
 import PhotoCard from "@/components/ui/PhotoCard.astro";
 import RichText from "@/components/ui/RichText.astro";
+import Section from "@/components/ui/Section.astro";
 import type { SectionOf } from "@/lib/sanity/sections";
 
 interface Props {
@@ -12,7 +13,7 @@ const { _key, heading, description, cards } = Astro.props.section;
 const headingId = `carousel-${_key}`;
 ---
 
-<section class="nth-of-type-[odd]:bg-theme-light flex flex-col gap-6 py-16 md:gap-8 lg:gap-12 lg:py-25">
+<Section class="flex flex-col gap-6 md:gap-8 lg:gap-12">
   <Container class="flex flex-col gap-6 lg:gap-8">
     <h2 id={headingId}>{heading}</h2>
     {!!description?.length && (
@@ -22,9 +23,9 @@ const headingId = `carousel-${_key}`;
 
   <Carousel headingId={headingId}>
     {cards.map((card) => (
-      <li class="w-[min(78vw,--spacing(72.5))] snap-start md:w-95">
+      <li class="md:w-95">
         <PhotoCard card={card} />
       </li>
     ))}
   </Carousel>
-</section>
+</Section>

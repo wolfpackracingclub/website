@@ -5,14 +5,14 @@ export const statList = defineType({
   name: "statList",
   type: "object",
   icon: NumberIcon,
-  description: "Two or three key numbers in a row.",
+  description: "Two to five key numbers in a row.",
   fields: [
     defineField({
       name: "stats",
       type: "array",
-      description: "Two or three. Drag to reorder.",
+      description: "Two to five. Drag to reorder.",
       of: [defineArrayMember({ type: "stat" })],
-      validation: (rule) => rule.required().min(2).max(3),
+      validation: (rule) => rule.required().min(2).max(5),
     }),
   ],
   preview: {

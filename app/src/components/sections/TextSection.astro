@@ -1,5 +1,6 @@
 ---
 import Container from "@/components/ui/Container.astro";
+import Section from "@/components/ui/Section.astro";
 import TextBlock from "@/components/ui/TextBlock.astro";
 import type { SectionOf } from "@/lib/sanity/sections";
 
@@ -9,11 +10,11 @@ interface Props {
 const { section } = Astro.props;
 ---
 
-<section class="nth-of-type-[odd]:bg-theme-light py-14 md:py-16 lg:py-25">
+<Section>
   <Container>
     {/* Keeps lines from getting too long to read on wide screens. */}
     <div class="max-w-275">
       <TextBlock block={section} />
     </div>
   </Container>
-</section>
+</Section>

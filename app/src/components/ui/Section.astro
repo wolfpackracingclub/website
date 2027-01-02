@@ -1,0 +1,19 @@
+---
+// The background and top/bottom spacing of a page section. The hero or page header is the first
+// <section> on the page, so the ones after it go white, grey, white…
+interface Props {
+  /** "compact" has less space on phones. */
+  spacing?: "default" | "compact";
+  class?: string;
+}
+const { spacing = "default", class: className } = Astro.props;
+
+const spacings = {
+  default: "py-14 md:py-16 lg:py-25",
+  compact: "py-10 md:py-16 lg:py-25",
+};
+---
+
+<section class:list={["nth-of-type-[odd]:bg-theme-light", spacings[spacing], className]}>
+  <slot />
+</section>

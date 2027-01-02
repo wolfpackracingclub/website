@@ -2,7 +2,9 @@
 import ChevronLeftIcon from "@/assets/icons/chevron-left.svg";
 import ChevronRightIcon from "@/assets/icons/chevron-right.svg";
 
-// A row of cards that scrolls sideways. Give it <li> items with a width and `snap-start`.
+// A row of cards that scrolls sideways. Give it <li> items.
+// Cards stop in the centre of the screen, with the ones beside them showing equally on both
+// sides. The first and last can't scroll that far, so they line up with the page edges.
 interface Props {
   /** The id of the heading that names this row, for screen readers. */
   headingId: string;
@@ -31,10 +33,17 @@ const arrows = [
       // Runs to the edges of the screen, with the first card lined up with Container.
       "[--edge:--spacing(5)] md:[--edge:--spacing(8)] lg:[--edge:--spacing(16)]",
       "xl:[--edge:max(--spacing(19),calc((100%-90rem)/2+--spacing(19)))]",
-      "scroll-px-(--edge) px-(--edge)",
+      "px-(--edge)",
     ]}
   >
-    <ul class:list={["flex w-max gap-4 md:gap-6", className]}>
+    <ul
+      class:list={[
+        "flex w-max gap-4 md:gap-6",
+        // Each card. The width is for phones; a card can set its own from md: up.
+        "*:w-[min(78vw,--spacing(72.5))] *:snap-center",
+        className,
+      ]}
+    >
       <slot />
     </ul>
   </div>
@@ -74,10 +83,17 @@ const arrows = [
 
     for (const arrow of arrows) {
       arrow.addEventListener("click", () => {
-        // One card: from the start of the first to the start of the second, so it includes the gap.
-        const [first, second] = scroller.querySelectorAll("li");
-        const step = second.offsetLeft - first.offsetLeft;
-        scroller.scrollBy({ left: Number(arrow.dataset.direction) * step });
+        // Go to the nearest card that isn't centred yet, in the arrow's direction.
+        const end = scroller.scrollWidth - scroller.clientWidth;
+        const stops = [...scroller.querySelectorAll("li")].map((card) => {
+          const centred = card.offsetLeft + card.offsetWidth / 2 - scroller.clientWidth / 2;
+          return Math.min(Math.max(centred, 0), end);
+        });
+        const left =
+          arrow.dataset.direction === "1"
+            ? stops.find((stop) => stop > scroller.scrollLeft + 1)
+            : stops.findLast((stop) => stop < scroller.scrollLeft - 1);
+        scroller.scrollTo({ left });
       });
     }
     scroller.addEventListener("scroll", update, { passive: true });

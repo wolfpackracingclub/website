@@ -1,0 +1,36 @@
+---
+import Carousel from "@/components/ui/Carousel.astro";
+import Container from "@/components/ui/Container.astro";
+import SanityImage from "@/components/ui/SanityImage.astro";
+import Section from "@/components/ui/Section.astro";
+import type { SectionOf } from "@/lib/sanity/sections";
+
+interface Props {
+  section: SectionOf<"captionedPhotos">;
+}
+const { _key, heading, items } = Astro.props.section;
+const headingId = `photos-${_key}`;
+---
+
+<Section class="flex flex-col gap-6 md:gap-8 lg:gap-12">
+  <Container>
+    <h2 id={headingId}>{heading}</h2>
+  </Container>
+
+  {/* Phones and tablets: scrolls sideways, with arrows halfway down the photos (426px tall). From lg: a three-column grid, no scrolling. */}
+  <Carousel headingId={headingId} arrowTop="top-53" class="lg:grid lg:w-full lg:grid-cols-3">
+    {items.map(({ photo, title, description }) => (
+      <li class="flex flex-col gap-3 md:w-95 lg:w-auto">
+        {/* The shape is also in captionedPhoto.ts, for the crop preview; change both together. */}
+        <SanityImage
+          image={photo}
+          width={410}
+          height={460}
+          class="rounded-card aspect-41/46 w-full object-cover"
+        />
+        <h3 class="text-xl font-semibold lg:text-2xl">{title}</h3>
+        <p class="text-text-default/70 lg:text-lg/7">{description}</p>
+      </li>
+    ))}
+  </Carousel>
+</Section>
