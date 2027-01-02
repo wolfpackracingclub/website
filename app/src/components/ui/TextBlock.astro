@@ -2,10 +2,10 @@
 import CheckIcon from "@/assets/icons/check.svg";
 import Button from "@/components/ui/Button.astro";
 import RichText from "@/components/ui/RichText.astro";
-import type { SectionOf } from "@/lib/sanity/sections";
+import type { TextBlock } from "@/lib/sanity/sections";
 
 interface Props {
-  block: Extract<SectionOf<"splitSection">["items"][number], { _type: "textBlock" }>;
+  block: TextBlock;
 }
 const { heading, description, checklist, buttons } = Astro.props.block;
 ---

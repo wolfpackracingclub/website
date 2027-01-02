@@ -36,6 +36,23 @@ export type CardCarousel = {
   } & PhotoCard>;
 };
 
+export type StatList = {
+  _type: "statList";
+  stats: Array<{
+    _key: string;
+  } & Stat>;
+};
+
+export type TextSection = {
+  _type: "textSection";
+  heading: string;
+  description?: RichText;
+  checklist?: Array<string>;
+  buttons?: Array<{
+    _key: string;
+  } & Button>;
+};
+
 export type SplitSection = {
   _type: "splitSection";
   items: Array<{
@@ -54,6 +71,12 @@ export type Hero = {
     _key: string;
   } & Button>;
   text?: string;
+};
+
+export type Stat = {
+  _type: "stat";
+  value: string;
+  label: string;
 };
 
 export type TextBlock = {
@@ -237,6 +260,10 @@ export type Page = {
     _key: string;
   } & SplitSection | {
     _key: string;
+  } & TextSection | {
+    _key: string;
+  } & StatList | {
+    _key: string;
   } & CardCarousel | {
     _key: string;
   } & CalloutSection>;
@@ -418,7 +445,7 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = CalloutReference | CalloutSection | CardCarousel | SplitSection | Hero | TextBlock | PageReference | TextLink | Countdown | BannerText | Banner | RichText | PhotoCard | SanityImageAssetReference | Photo | Seo | Button | LinkGroup | Link | Callout | SiteSettings | Page | SanityImageCrop | SanityImageHotspot | Slug | SanityReleaseMetadata | SystemRelease | MediaFolderReference | MediaFolder | MediaTag | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = CalloutReference | CalloutSection | CardCarousel | StatList | TextSection | SplitSection | Hero | Stat | TextBlock | PageReference | TextLink | Countdown | BannerText | Banner | RichText | PhotoCard | SanityImageAssetReference | Photo | Seo | Button | LinkGroup | Link | Callout | SiteSettings | Page | SanityImageCrop | SanityImageHotspot | Slug | SanityReleaseMetadata | SystemRelease | MediaFolderReference | MediaFolder | MediaTag | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
 // Source: ../app/src/lib/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
@@ -531,7 +558,7 @@ export type SITE_SETTINGS_QUERY_RESULT = {
 
 // Source: ../app/src/lib/sanity/queries.ts
 // Variable: PAGES_QUERY
-// Query: *[_type == "page" && defined(slug.current)]{    title,    "slug": slug.current,    headerPhoto{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },    seo{ title, description },    sections[]{      _key,      _type,      _type == "hero" => {        eyebrow,        heading,        photo{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },        buttons[]{ _key, label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },        text      },      _type == "splitSection" => {        items[]{          _key,          _type,          _type == "photo" => {   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },          _type == "textBlock" => {            heading,            description[]{ ..., markDefs[]{ ..., "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } },            checklist,            buttons[]{ _key, label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") }          }        }      },      _type == "cardCarousel" => {        heading,        description[]{ ..., markDefs[]{ ..., "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } },        cards[]{ _key, title, subtitle, description, photo{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width } }      },      _type == "calloutSection" => {        callout->{ heading, description, button{ label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } }      }    }  }
+// Query: *[_type == "page" && defined(slug.current)]{    title,    "slug": slug.current,    headerPhoto{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },    seo{ title, description },    sections[]{      _key,      _type,      _type == "hero" => {        eyebrow,        heading,        photo{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },        buttons[]{ _key, label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") },        text      },      _type == "splitSection" => {        items[]{          _key,          _type,          _type == "photo" => {   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width },          _type == "textBlock" => {   heading,  description[]{ ..., markDefs[]{ ..., "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } },  checklist,  buttons[]{ _key, label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } }        }      },      _type == "textSection" => {   heading,  description[]{ ..., markDefs[]{ ..., "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } },  checklist,  buttons[]{ _key, label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } },      _type == "statList" => {        stats[]{ _key, value, label }      },      _type == "cardCarousel" => {        heading,        description[]{ ..., markDefs[]{ ..., "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } },        cards[]{ _key, title, subtitle, description, photo{   asset,  crop,  hotspot,  "alt": asset->altText,  "filename": asset->originalFilename,  "aspectRatio": asset->metadata.dimensions.aspectRatio,  "width": asset->metadata.dimensions.width } }      },      _type == "calloutSection" => {        callout->{ heading, description, button{ label, variant, "href": select(  linkType == "external" => url,  page->slug.current == "home" => "/",  "/" + page->slug.current + "/") } }      }    }  }
 export type PAGES_QUERY_RESULT = Array<{
   title: string;
   slug: string;
@@ -667,6 +694,46 @@ export type PAGES_QUERY_RESULT = Array<{
         href: string | "/" | null;
       }> | null;
     }>;
+  } | {
+    _key: string;
+    _type: "statList";
+    stats: Array<{
+      _key: string;
+      value: string;
+      label: string;
+    }>;
+  } | {
+    _key: string;
+    _type: "textSection";
+    heading: string;
+    description: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal";
+      listItem?: never;
+      markDefs: Array<{
+        _key: string;
+        _type: "textLink";
+        linkType: "external" | "internal";
+        page?: PageReference;
+        url?: string;
+        href: string | "/" | null;
+      }> | null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }> | null;
+    checklist: Array<string> | null;
+    buttons: Array<{
+      _key: string;
+      label: string;
+      variant: "primary" | "secondary";
+      href: string | "/" | null;
+    }> | null;
   }> | null;
 }>;
 
@@ -674,7 +741,7 @@ export type PAGES_QUERY_RESULT = Array<{
 declare global {
   interface SanityQueries {
     "\n  *[_type == \"siteSettings\" && _id == \"siteSettings\"][0]{\n    logo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n    logoText,\n    favicon{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n    header{\n      navLinks[]{ _key, label, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n      cta{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n    },\n    \"banners\": banners[enabled != false && end > now()]{\n      _key,\n      start,\n      end,\n      text[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n      mobileText[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } }\n    },\n    footer{\n      logo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n      linkGroups[]{ _key, heading, links[]{ _key, label, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n      email\n    }\n  }\n": SITE_SETTINGS_QUERY_RESULT;
-    "\n  *[_type == \"page\" && defined(slug.current)]{\n    title,\n    \"slug\": slug.current,\n    headerPhoto{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n    seo{ title, description },\n    sections[]{\n      _key,\n      _type,\n      _type == \"hero\" => {\n        eyebrow,\n        heading,\n        photo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n        buttons[]{ _key, label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n        text\n      },\n      _type == \"splitSection\" => {\n        items[]{\n          _key,\n          _type,\n          _type == \"photo\" => { \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n          _type == \"textBlock\" => {\n            heading,\n            description[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n            checklist,\n            buttons[]{ _key, label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n          }\n        }\n      },\n      _type == \"cardCarousel\" => {\n        heading,\n        description[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n        cards[]{ _key, title, subtitle, description, photo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n } }\n      },\n      _type == \"calloutSection\" => {\n        callout->{ heading, description, button{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } }\n      }\n    }\n  }\n": PAGES_QUERY_RESULT;
+    "\n  *[_type == \"page\" && defined(slug.current)]{\n    title,\n    \"slug\": slug.current,\n    headerPhoto{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n    seo{ title, description },\n    sections[]{\n      _key,\n      _type,\n      _type == \"hero\" => {\n        eyebrow,\n        heading,\n        photo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n        buttons[]{ _key, label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) },\n        text\n      },\n      _type == \"splitSection\" => {\n        items[]{\n          _key,\n          _type,\n          _type == \"photo\" => { \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n },\n          _type == \"textBlock\" => { \n  heading,\n  description[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n  checklist,\n  buttons[]{ _key, label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n }\n        }\n      },\n      _type == \"textSection\" => { \n  heading,\n  description[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n  checklist,\n  buttons[]{ _key, label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) }\n },\n      _type == \"statList\" => {\n        stats[]{ _key, value, label }\n      },\n      _type == \"cardCarousel\" => {\n        heading,\n        description[]{ ..., markDefs[]{ ..., \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } },\n        cards[]{ _key, title, subtitle, description, photo{ \n  asset,\n  crop,\n  hotspot,\n  \"alt\": asset->altText,\n  \"filename\": asset->originalFilename,\n  \"aspectRatio\": asset->metadata.dimensions.aspectRatio,\n  \"width\": asset->metadata.dimensions.width\n } }\n      },\n      _type == \"calloutSection\" => {\n        callout->{ heading, description, button{ label, variant, \"href\": select(\n  linkType == \"external\" => url,\n  page->slug.current == \"home\" => \"/\",\n  \"/\" + page->slug.current + \"/\"\n) } }\n      }\n    }\n  }\n": PAGES_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

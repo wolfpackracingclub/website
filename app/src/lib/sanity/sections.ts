@@ -7,3 +7,6 @@ export type SectionOf<Type extends Section["_type"]> = Extract<Section, { _type:
 
 /** A `richText` field queried with the RICH_TEXT fragment. */
 export type RichText = NonNullable<SectionOf<"cardCarousel">["description"]>;
+
+/** The fields of a `textBlock` or `textSection`, queried with the TEXT_BLOCK fragment. */
+export type TextBlock = Omit<SectionOf<"textSection">, "_key" | "_type">;

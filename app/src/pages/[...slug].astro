@@ -5,6 +5,8 @@ import CalloutSection from "@/components/sections/CalloutSection.astro";
 import CardCarousel from "@/components/sections/CardCarousel.astro";
 import Hero from "@/components/sections/Hero.astro";
 import SplitSection from "@/components/sections/SplitSection.astro";
+import StatList from "@/components/sections/StatList.astro";
+import TextSection from "@/components/sections/TextSection.astro";
 import Layout from "@/layouts/Layout.astro";
 import { sanityClient } from "@/lib/sanity/client";
 import { HOME_SLUG, PAGES_QUERY } from "@/lib/sanity/queries";
@@ -25,6 +27,8 @@ const { page } = Astro.props;
 const components = {
   hero: Hero,
   splitSection: SplitSection,
+  textSection: TextSection,
+  statList: StatList,
   cardCarousel: CardCarousel,
   calloutSection: CalloutSection,
 };

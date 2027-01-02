@@ -31,6 +31,8 @@ export const page = defineType({
       of: [
         defineArrayMember({ type: "hero" }),
         defineArrayMember({ type: "splitSection" }),
+        defineArrayMember({ type: "textSection" }),
+        defineArrayMember({ type: "statList" }),
         defineArrayMember({ type: "cardCarousel" }),
         defineArrayMember({ type: "calloutSection" }),
       ],
