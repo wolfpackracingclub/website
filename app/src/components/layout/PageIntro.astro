@@ -1,0 +1,17 @@
+---
+import Container from "@/components/ui/Container.astro";
+import RichText from "@/components/ui/RichText.astro";
+import type { RichText as RichTextValue } from "@/lib/sanity/sections";
+
+interface Props {
+  text: RichTextValue;
+}
+const { text } = Astro.props;
+---
+
+{/* A <div>, so it doesn't count when sections alternate colours. It's always grey and the next section is always white. */}
+<div class="bg-theme-light py-10 md:py-14 lg:py-20">
+  <Container>
+    <RichText text={text} class="text-text-default/70 md:text-lg/7" />
+  </Container>
+</div>
