@@ -2,7 +2,7 @@
 import ChevronLeftIcon from "@/assets/icons/chevron-left.svg";
 import ChevronRightIcon from "@/assets/icons/chevron-right.svg";
 
-// A row of cards that scrolls sideways. Give it <li> items with a width.
+// A row of cards that scrolls sideways. Give it <li> items.
 // Cards stop in the centre of the screen, with the ones beside them showing equally on both
 // sides. The first and last can't scroll that far, so they line up with the page edges.
 interface Props {
@@ -36,7 +36,14 @@ const arrows = [
       "px-(--edge)",
     ]}
   >
-    <ul class:list={["flex w-max gap-4 *:snap-center md:gap-6", className]}>
+    <ul
+      class:list={[
+        "flex w-max gap-4 md:gap-6",
+        // Each card. The width is for phones; a card can set its own from md: up.
+        "*:w-[min(78vw,--spacing(72.5))] *:snap-center",
+        className,
+      ]}
+    >
       <slot />
     </ul>
   </div>

@@ -1,6 +1,7 @@
 ---
 import Container from "@/components/ui/Container.astro";
 import RichText from "@/components/ui/RichText.astro";
+import Section from "@/components/ui/Section.astro";
 import type { SectionOf } from "@/lib/sanity/sections";
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 const { heading, description, races } = Astro.props.section;
 ---
 
-<section class="nth-of-type-[odd]:bg-theme-light py-14 md:py-16 lg:py-25">
+<Section>
   <Container class="flex flex-col gap-6 md:gap-8 lg:gap-14">
     <div class="flex flex-col gap-6 lg:gap-4">
       <h2>{heading}</h2>
@@ -34,4 +35,4 @@ const { heading, description, races } = Astro.props.section;
       ))}
     </ul>
   </Container>
-</section>
+</Section>

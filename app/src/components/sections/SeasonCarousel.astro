@@ -2,6 +2,7 @@
 import Carousel from "@/components/ui/Carousel.astro";
 import Container from "@/components/ui/Container.astro";
 import SeasonCard from "@/components/ui/SeasonCard.astro";
+import Section from "@/components/ui/Section.astro";
 import type { SectionOf } from "@/lib/sanity/sections";
 
 interface Props {
@@ -11,7 +12,7 @@ const { _key, heading, seasons } = Astro.props.section;
 const headingId = `seasons-${_key}`;
 ---
 
-<section class="nth-of-type-[odd]:bg-theme-light flex flex-col gap-6 py-14 md:gap-8 md:py-16 lg:gap-12 lg:py-25">
+<Section class="flex flex-col gap-6 md:gap-8 lg:gap-12">
   <Container>
     <h2 id={headingId}>{heading}</h2>
   </Container>
@@ -19,9 +20,9 @@ const headingId = `seasons-${_key}`;
   {/* The arrows sit halfway down the photos (405px tall), not the whole cards. */}
   <Carousel headingId={headingId} arrowTop="top-50">
     {seasons.map((season) => (
-      <li class="w-[min(78vw,--spacing(72.5))] md:w-95">
+      <li class="md:w-95">
         <SeasonCard season={season} />
       </li>
     ))}
   </Carousel>
-</section>
+</Section>
