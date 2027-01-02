@@ -1,0 +1,107 @@
+---
+import Container from "@/components/ui/Container.astro";
+import Link from "@/components/ui/Link.astro";
+import Section from "@/components/ui/Section.astro";
+import type { SectionOf } from "@/lib/sanity/sections";
+
+interface Props {
+  section: SectionOf<"weeklySchedule">;
+}
+const { _key, heading, periods } = Astro.props.section;
+
+// Must match the list in trainingSession.ts.
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+---
+
+<Section class="group">
+  <Container class="flex flex-col gap-6">
+    <h2>{heading}</h2>
+
+    {/*
+      Radio buttons that look like tabs, so switching needs no JavaScript. Each one is followed
+      by its label and its week, and `order` puts all the labels in a row above the weeks.
+    */}
+    <fieldset class="relative flex flex-wrap gap-x-3 gap-y-6">
+      <legend class="sr-only">Time of year</legend>
+      {periods.map(({ _id, name, description, sessions }, index) => (
+        <>
+          <input
+            type="radio"
+            name={`schedule-${_key}`}
+            id={`${_key}-${_id}`}
+            checked={index === 0}
+            class="sr-only"
+          />
+          <label
+            for={`${_key}-${_id}`}
+            class:list={[
+              "order-1 cursor-pointer rounded-control px-5 py-2.5 font-medium transition-colors",
+              // Grey on a white section, white on a grey one
+              "bg-theme-light group-nth-of-type-[odd]:bg-body",
+              // When its radio button is selected or has keyboard focus
+              "[:checked+&]:bg-primary! [:checked+&]:text-text-inverse [:checked+&]:font-bold",
+              "[:focus-visible+&]:outline-primary [:focus-visible+&]:outline-2 [:focus-visible+&]:outline-offset-2",
+            ]}
+          >
+            {name}
+          </label>
+
+          <div class="order-2 hidden w-full flex-col gap-8 [:checked+label+&]:flex">
+            <p class="text-text-default/70 text-lg/7">{description}</p>
+            <ol
+              class:list={[
+                "flex flex-col gap-3",
+                // From xl, where a column is wide enough for the times: a seven-day calendar
+                "xl:border-border-dark-15 xl:rounded-card xl:grid xl:min-h-55.5 xl:grid-cols-7 xl:gap-0 xl:border",
+              ]}
+            >
+              {DAYS.map((day) => {
+                const practices = sessions.filter((session) => session.day === day);
+                const isFree = practices.length === 0;
+                return (
+                  <li
+                    aria-hidden={isFree ? "true" : undefined}
+                    class:list={[
+                      "flex items-center gap-3",
+                      "xl:border-border-dark-15 xl:flex-col xl:items-stretch xl:gap-0 xl:not-first:border-l",
+                      // The list on smaller screens only has days with practice.
+                      isFree && "text-text-default/70 max-xl:hidden",
+                    ]}
+                  >
+                    <h3
+                      class:list={[
+                        "w-11 xl:w-auto xl:px-5 xl:py-3",
+                        isFree ? "font-normal" : "font-semibold",
+                      ]}
+                    >
+                      <span aria-hidden="true">{day.slice(0, 3)}</span>
+                      <span class="sr-only">{day}</span>
+                    </h3>
+                    <div class="flex flex-1 flex-col gap-2 xl:px-2 xl:pb-2">
+                      {practices.map(({ time, activity, place, mapUrl, note }) => (
+                        <div class="bg-theme-light group-nth-of-type-[odd]:bg-body rounded-control flex flex-col gap-1 p-3">
+                          <p class="font-semibold">{time}</p>
+                          <p>{activity}</p>
+                          {note && <p class="text-sm italic">{note}</p>}
+                          <p class="text-text-default/70 text-sm">
+                            {mapUrl ? (
+                              <Link href={mapUrl} class="underline hover:no-underline">
+                                {place}
+                              </Link>
+                            ) : (
+                              place
+                            )}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </>
+      ))}
+    </fieldset>
+  </Container>
+</Section>
