@@ -91,6 +91,10 @@ export const PAGES_QUERY = defineQuery(`
         description[]${RICH_TEXT},
         cards[]{ _key, title, subtitle, description, photo{ ${PHOTO} } }
       },
+      _type == "captionedPhotos" => {
+        heading,
+        items[]{ _key, title, description, photo{ ${PHOTO} } }
+      },
       _type == "textCards" => {
         heading,
         cards[]{ _key, title, description }
@@ -100,6 +104,11 @@ export const PAGES_QUERY = defineQuery(`
         "seasons": *[_type == "season"] | order(years desc){
           _id, title, years, description, photo{ ${PHOTO} }
         }
+      },
+      _type == "raceList" => {
+        heading,
+        description[]${RICH_TEXT},
+        races[]{ _key, name, date, location }
       },
       _type == "calloutSection" => {
         callout->{ heading, description, button{ label, variant, ${HREF} } }

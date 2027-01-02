@@ -1,0 +1,37 @@
+---
+import Container from "@/components/ui/Container.astro";
+import RichText from "@/components/ui/RichText.astro";
+import type { SectionOf } from "@/lib/sanity/sections";
+
+interface Props {
+  section: SectionOf<"raceList">;
+}
+const { heading, description, races } = Astro.props.section;
+---
+
+<section class="nth-of-type-[odd]:bg-theme-light py-14 md:py-16 lg:py-25">
+  <Container class="flex flex-col gap-6 md:gap-8 lg:gap-14">
+    <div class="flex flex-col gap-6 lg:gap-4">
+      <h2>{heading}</h2>
+      {!!description?.length && (
+        <RichText text={description} class="text-text-default/70 md:text-lg/7" />
+      )}
+    </div>
+
+    <ul>
+      {races.map(({ date, name, location }) => (
+        <li
+          class:list={[
+            "flex flex-col gap-1 py-4",
+            // From md: one line per race, with a rule above it
+            "md:border-border-dark-15 md:grid md:grid-cols-[--spacing(40)_1fr_--spacing(48)] md:items-center md:gap-6 md:border-t md:py-6 lg:grid-cols-[--spacing(40)_1fr_--spacing(85)]",
+          ]}
+        >
+          <p class="text-text-default/70 text-sm font-medium md:text-base">{date}</p>
+          <h3 class="text-lg font-semibold md:text-xl">{name}</h3>
+          <p>{location}</p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
